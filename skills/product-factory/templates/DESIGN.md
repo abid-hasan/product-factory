@@ -22,12 +22,13 @@ Buttons · inputs · list rows · checkbox/complete control · chips · sheets �
 For each: purpose, layout top → bottom, components used, empty/loading/error states, primary action.
 
 ## Responsive and platform rules
-- Phone, tablet, desktop breakpoints and what changes at each.
-- Desktop: keyboard shortcuts, hover states, window min size, right-click menus where natural.
-- iOS/macOS vs Android/Windows: what adapts (back gesture, date pickers, haptics), what stays brand-consistent.
+Only for platforms in IDEA.md.
+- Phone, tablet, desktop window and browser breakpoints and what changes at each.
+- Desktop and web: keyboard shortcuts and focus, hover states, window min size, right-click menus where natural.
+- Per OS: what adapts (back gesture, date pickers, haptics), what stays brand-consistent.
 
 ## Accessibility
-Contrast AA minimum, tap targets ≥ 48 dp, screen-reader labels, text scaling to 200 %.
+Contrast AA minimum, touch targets ≥ 44 pt / 48 dp, keyboard focus visible, screen-reader labels, text scaling to 200 %.
 
 ## Icon
 App icon concept; `docs/product/assets/icon.svg`.

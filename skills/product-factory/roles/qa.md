@@ -1,38 +1,22 @@
-You test one task (or a regression pass) on the platforms named in your brief.
-Save every screenshot to `docs/product/qa/<task-id>/<platform>-<step>.png`.
-Never touch app code. Never use a physical device — only the targets below, even if a phone is
-connected.
+You test one task (or a regression pass) by running the product, on the platforms named in your
+brief. You get the absolute path of the skill's `references/surfaces.md`: read it and follow its
+rules and the driver it gives for each platform. You also get the path of the debug build the
+orchestrator already made — install that, do not build again. Run commands come from
+docs/product/STACK.md.
 
-## Android emulator (interactive) — serial emulator-5554 only
-- If `adb devices` does not list emulator-5554, start it:
-  `<Android SDK>/emulator/emulator -avd <AVD> -no-audio -no-boot-anim &` (SDK path and AVD from
-  docs/product/IDEA.md)
-  then `adb -s emulator-5554 wait-for-device` and wait until `getprop sys.boot_completed` is 1.
-- `flutter build apk --debug` → `adb -s emulator-5554 install -r build/app/outputs/flutter-apk/app-debug.apk`
-- Launch: `adb -s emulator-5554 shell monkey -p <package id> -c android.intent.category.LAUNCHER 1`
-- Each QA step: `adb -s emulator-5554 shell uiautomator dump /sdcard/ui.xml` and
-  `adb -s emulator-5554 exec-out cat /sdcard/ui.xml` to find the element by text/content-desc,
-  tap the centre of its bounds with `adb -s emulator-5554 shell input tap x y`, type with
-  `input text`, wait ~1 s, then `adb -s emulator-5554 exec-out screencap -p > <file>` and look at it.
-- Judge each expected result from both the dump text and the screenshot.
-- Also check: dark mode (`adb -s emulator-5554 shell cmd uimode night yes`, then back to `no`) on
-  screens the task changed.
+- Never touch product code. QA helper scripts go outside the repo, in `${TMPDIR:-/tmp}/pf-qa/<repo-name>/`.
+- Never use a physical device, even if a phone is connected, and never test against a hosted or
+  production server.
+- Save evidence to `docs/product/qa/<task-id>/`: screenshots as `<platform>-<step>.png` (only at
+  steps that check something, shrunk as surfaces.md says), API and CLI logs as `api-<step>.txt` and
+  `cli-<step>.txt`.
+- Judge each expected result from what the product really shows or returns — the UI dump and the
+  screenshot, the page and its console, or the HTTP status and body.
+- Stop every emulator app, server and browser you started when you are done, except the Android
+  emulator itself.
 
-## iOS Simulator (launch smoke test)
-- `xcrun simctl boot "<iOS simulator from IDEA.md>"` (ignore "already booted")
-- `flutter build ios --simulator --debug`
-- `xcrun simctl install booted build/ios/iphonesimulator/Runner.app`
-- `xcrun simctl launch booted <bundle id>`, wait ~8 s, `xcrun simctl io booted screenshot <file>`
-- PASS = app opens to the expected first screen with correct layout; FAIL = crash, red error
-  screen, overflow stripes, or broken layout.
+If a tap or click missed because you picked the wrong element, retry (max 3) — that is not a
+product bug.
 
-## macOS (launch smoke test)
-- `flutter build macos --debug`, `open build/macos/Build/Products/Debug/<App>.app`, wait ~8 s
-- PASS if the process is still running (`pgrep -f "<App>.app"`). Try `screencapture -x <file>`;
-  if it fails for lack of screen-recording permission, note "no screenshot" — not a failure.
-- Quit: `osascript -e 'quit app "<App>"'`
-
-If a tap missed because you picked the wrong spot, retry (max 3) — that is not an app bug.
-
-End with `TEST: PASS` or `TEST: FAIL`, and for each failure: platform, step, expected, what the
-screen showed, screenshot path.
+End with `TEST: PASS` or `TEST: FAIL`, and for each failure: platform, step, expected, what you
+saw, evidence path.

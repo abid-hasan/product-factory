@@ -1,5 +1,56 @@
 # Changelog
 
+## 3.0.0 — 2026-12-02
+
+Any platform, any stack, a faster build loop, and ready for public use.
+
+**Any platform and stack**
+- Platforms are suggested from the idea and confirmed by the user: android, ios, macos, windows,
+  linux, web, api and cli.
+- After the PRD, `pf-architect` (stack mode) writes `docs/product/STACK.md`: components, the stack
+  for each with the reason and the alternative, every command, the tools needed and a size
+  estimate. It runs in parallel with the designer; the user approves or changes it at the
+  checkpoint. A stack the user names is a requirement.
+- Full-stack products: several components in one repo, tasks tied to a component, APIs built with a
+  local database, migrations and `.env.example`.
+- New `references/surfaces.md`: Android via adb, web via a Playwright browser driver, API via real
+  HTTP requests, CLI via the shell, iOS, macOS, Windows and Linux as launch smoke tests.
+- Release prep covers web builds, API containers and CLI packages as well as the stores. Nothing is
+  deployed or published.
+
+**Faster, from a real run** (a to-do app took about 23 minutes per task, with three platforms
+tested on every task)
+- P0 is sized to fit one run (about 12 tasks per component); the checkpoint shows the expected task
+  count and time.
+- Each task is tested on one platform; the other platforms are covered by the regression pass every
+  five tasks.
+- Reviewer and QA run in parallel; the orchestrator builds once and QA installs that build; coders
+  no longer run the product.
+- Reviewers split findings into must-fix and polish; only must-fix starts another round, polish goes
+  to `POLISH.md` and the report.
+- QA evidence and release binaries stay on the computer instead of in git; screenshots only at
+  checking steps, shrunk before viewing.
+- The run keeps a Mac awake during the build (and lets go if the session dies).
+
+**Sturdier runs**
+- Task dependencies: a task whose dependency is blocked is skipped, not counted as a new block.
+- Resume restarts a half-finished task cleanly; STATE.md records stage, round and regression count.
+- Parking a blocked task no longer stashes the bookkeeping files.
+- Generators that need an empty folder run in a temporary folder; every command is non-interactive.
+- Device commands always name the emulator or simulator; `${TMPDIR:-/tmp}` on Linux.
+- Machine paths and devices go to a gitignored `LOCAL.md`; gate and skeleton failures are capped
+  and never lead to accepting licences.
+- Intake checks git identity, pending SDK/Xcode licences and that the repo name is free; asks one question at a time where the
+  tool has a question UI; per-OS Android SDK paths.
+- `build` only starts the build after a recorded approval.
+
+**Project**
+- MIT license, CONTRIBUTING, SECURITY, issue templates, a Safety section in the README.
+- Installer: UTF-8 on Windows, copies when a link cannot be made, backups moved outside the skill
+  folders, uninstall leaves files it did not create alone.
+- Skill description shortened to the spec limit; version moved to `metadata`.
+- Model reasoning moved to `docs/MODELS.md`.
+
 ## 2.0.0 — 2026-12-02
 
 Runs in Codex as well as Claude Code, and no longer assumes when or where it runs.

@@ -15,7 +15,8 @@ file; do not set `model` on the spawn.
 - Give an agent that already holds useful context (the PM going from research to PRD, a coder
   receiving a fix list) a follow-up task instead of spawning a new one.
 - Close agents you are done with (`close_agent`); open agents count against the concurrency limit.
-- The build loop is sequential; do not fan out coders.
+- Run agents in parallel only where SKILL.md says so (designer + architect, reviewer + QA); one
+  task at a time, never two coders at once.
 
 If `spawn_agent` is not available, multi-agent is off: tell the user to enable it (`/experimental`
 in Codex, or `[features]` in `~/.codex/config.toml`) and stop. If a `pf-*` agent type is not
@@ -24,11 +25,13 @@ repo, and stop.
 
 ## Before the user leaves the run alone (say this at the checkpoint)
 - Switch this session to **Full Access** (no approval prompts, no sandbox) with `/permissions`
-  (older Codex: `/approvals`), because the build needs the network (`gh`, `flutter pub get`), the
-  Android emulator and Xcode. If the session cannot switch, restart it in the project folder with
+  (older Codex: `/approvals`), because the build needs the network (`gh`, package installs), the
+  emulator or simulator, and local servers. If the session cannot switch, restart it in the project
+  folder with
   `codex --dangerously-bypass-approvals-and-sandbox -m gpt-6.2-astra` and run
   `$product-factory resume`. Never do this in a folder with secrets.
-- Keep the computer awake ("Prevent sleep while running" in `/experimental`, or `caffeinate`).
+- The run keeps a Mac awake by itself during the build; on Linux and Windows, set sleep to
+  "never" while it runs (or turn on "Prevent sleep while running" in `/experimental`).
 - Keep the terminal open.
 
 ## After a stop

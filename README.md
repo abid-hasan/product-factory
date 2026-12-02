@@ -1,15 +1,30 @@
 # Product Factory
 
-**From a short idea to a researched, designed, built and release-ready Flutter app — while you do something else.**
+**From a short idea to a researched, designed, built and release-ready product — any platform, any stack — while you do something else.**
 
 Product Factory is an agent skill for **Claude Code** and **Codex**, plus a team of nine role agents.
-You describe an app in a line or two. A product manager researches the market, a designer defines
-the design language, and you approve both in about ten minutes. Then the team builds, reviews, tests
-and packages the app on its own — whether you go back to other work, into a meeting, or home. When
-it finishes you get a working app, store-ready assets and a report that says exactly what is left
-for you to do.
+You describe a product in a line or two. The agents suggest where it should run (phone, desktop,
+web, a backend or the command line) and which stack to build it in — a single Flutter app, or a React front end with a
+Django back end, or whatever fits. A product manager researches the market, a designer defines the
+design language, an architect proposes the stack, and you approve all three in about ten minutes.
+Then the team builds, reviews, tests and packages it on its own — whether you go back to other work,
+into a meeting, or home. When it finishes you get a working product, store and deploy files, and a
+report that says exactly what is left for you to do.
 
-> বাংলায় সহজ ব্যবহার-নির্দেশিকা: [docs/USAGE.bn.md](docs/USAGE.bn.md)
+## Quick start
+
+```bash
+git clone https://github.com/abid-hasan/product-factory.git && cd product-factory && ./install.sh
+```
+
+Then open Claude Code (Opus) or Codex (gpt-6.2-astra) in a new, empty folder and type your idea:
+
+```
+/product-factory A habit tracker for students.        # in Codex: $product-factory …
+```
+
+Read [Safety](#safety--read-before-the-first-run) before the first run.
+বাংলায় সহজ ব্যবহার-নির্দেশিকা: [docs/USAGE.bn.md](docs/USAGE.bn.md)
 
 ---
 
@@ -20,7 +35,7 @@ Yellow boxes are where you come in; blue boxes are done by the agents.
 ```mermaid
 flowchart LR
     idea(["You:<br/>idea"]) --> pm["PM:<br/>research"]
-    pm --> design["Designer:<br/>design"]
+    pm --> design["Designer, architect:<br/>design, stack"]
     design --> ok(["You:<br/>approve"])
     ok --> team["Team: build,<br/>review, test"]
     team --> done(["You get: app,<br/>store files, report"])
@@ -35,8 +50,32 @@ flowchart LR
     class space ghost
 ```
 
-You approve before anything is built: a wrong direction would waste the whole build, and ten
-minutes on the plan and design is the cheapest place to catch it. After that you are not needed.
+You approve before anything is built: a wrong direction or a wrong stack would waste the whole
+build, and ten minutes on the plan, design and stack is the cheapest place to catch it. After that
+you are not needed.
+
+## Platforms and stacks
+
+Nothing is tied to one framework. At the start the agents read your idea, suggest the platforms,
+and you confirm them. After the PRD the architect writes `STACK.md`: the parts of the product (for
+example a phone app and an API, or a web app and an API), the stack for each with the reason and the
+alternative it beat, and every command the team will use. A stack you name yourself is a
+requirement, not a suggestion. You approve or change it at the checkpoint.
+
+Testing and release follow the platform, not the framework:
+
+| Platform | Tested by | Release output |
+|---|---|---|
+| Android | tapping through the app on the emulator (adb) | AAB + Play listing |
+| iOS, macOS | launch smoke test (Simulator, this Mac) | unsigned build + App Store listing |
+| Windows, Linux | launch smoke test, on that OS only | installer config, or build on that OS |
+| Web | clicking through pages in a real browser (Playwright) | production build + hosting checklist |
+| API | real HTTP requests against a local server | Dockerfile, compose, env list, deploy checklist |
+| CLI | running commands on sample input | package or binaries + install notes |
+
+Everything runs on your computer during the build: backends use a local database, hosted services
+(payments, push, sign-in) run through a local emulator or a stub that the checklist tells you to
+replace.
 
 ## The team: brains and workers
 
@@ -57,13 +96,9 @@ task size.
 | QA tester | `pf-qa` | Worker | Sonnet · Medium | gpt-6.2-sol · Medium |
 | Release | `pf-release` | Worker | Sonnet · Low | gpt-6.2-sol · Low |
 
-**Why these Codex models.** On public benchmarks (Nov 2026), GPT-6.2 Astra sits between Claude Opus 5.5
-and Fable 5.2 on overall intelligence (Artificial Analysis index: Fable 65, Astra 62, Opus 58),
-ahead of Opus on agentic and science tasks and behind it on hard coding and computer use; it costs
-about twice Opus per token. GPT-6.2 Sol matches Claude Sonnet 5.5 on price ($2 / $10 per million
-tokens) and overall score (57 vs 56), a few points behind on terminal coding. Astra therefore takes
-the brain roles and Sol the worker roles. GPT-6.1 Terra was considered for QA and dropped: it scores
-roughly ten points below Sol on agentic coding.
+The Codex models were chosen from public benchmarks as the closest match to Opus and Sonnet; the
+reasoning, dated, is in [docs/MODELS.md](docs/MODELS.md). Change any model in `roles/team.json` and
+re-run the installer.
 
 Reviewers and QA never see the coder's own summary — they check the diff and the running app
 independently. Only the orchestrator talks to you and to the agents.
@@ -71,18 +106,19 @@ independently. Only the orchestrator talks to you and to the agents.
 ## What you get
 
 ```
-<your-app>/
-├── lib/ …                      the Flutter app (Android, iOS, macOS, Windows)
+<your-product>/
+├── …                           the code: one app at the root, or apps/web + apps/api and so on
 ├── AGENTS.md / CLAUDE.md       project rules, so either tool can keep working on it
 ├── docs/product/
 │   ├── REPORT.md               start here: what to do, what got built, what is blocked
-│   ├── RESEARCH.md  PRD.md  DESIGN.md  ARCHITECTURE.md
+│   ├── RESEARCH.md  PRD.md  DESIGN.md  STACK.md  ARCHITECTURE.md  POLISH.md
 │   ├── TASKS.md  DECISIONS.md  STATE.md
-│   └── qa/<task>/*.png         screenshots from every test
+│   └── qa/<task>/              screenshots and API request logs from every test
 └── release/
-    ├── RELEASE.md              per-store checklist
-    ├── builds/                 AAB, unsigned iOS and macOS builds
+    ├── RELEASE.md              per-store and per-server checklist
+    ├── builds/                 app builds (AAB, unsigned iOS and macOS, …)
     ├── store/<store>/          listing text and screenshots per store
+    ├── deploy/<component>/     web build, Dockerfile, compose, env list
     └── privacy-policy.md
 ```
 
@@ -92,14 +128,39 @@ independently. Only the orchestrator talks to you and to the agents.
 |---|---|
 | Claude Code and/or Codex, with the models above | runs the skill and the agents |
 | Codex only: multi-agent enabled (`/experimental`) | lets the orchestrator spawn agents |
-| macOS with Xcode | iOS and macOS builds, iOS Simulator |
-| Flutter SDK on `PATH` | the app |
-| Android SDK with at least one emulator (AVD) | interactive QA |
 | `gh` CLI signed in | creates the private repo under your account |
-| A Windows PC, later and optional | Windows builds — Flutter cannot cross-compile them |
+| The toolchain of the chosen stack (Flutter, Node, Python, …) | listed in `STACK.md`; anything missing is named at the checkpoint |
+| Android SDK with at least one emulator (AVD) | Android QA, when Android is a platform |
+| Google Chrome or Chromium, and Node | web QA, when the web is a platform |
+| Docker, optional | a real database and the container build for an API |
+| macOS with Xcode | iOS and macOS builds and QA |
+| A Windows or Linux computer, later and optional | Windows or Linux builds |
 
-The GitHub account, emulator and simulator are detected at the start of each run and written to the
-project's `docs/product/IDEA.md`; nothing machine-specific is hard-coded.
+The GitHub account, this computer's OS, emulator, simulator, browser and Docker are detected at the
+start of each run and written to the project's `docs/product/IDEA.md`; nothing machine-specific is
+hard-coded.
+
+## Safety — read before the first run
+
+Once you approve the plan, the agents work without asking: they run shell commands, install
+packages, start emulators and local servers, create a private GitHub repo and push to it. That is
+why the run needs Bypass permissions (Claude Code) or Full Access (Codex).
+
+- Start it in a new, empty folder — never in a folder with other projects, secrets or `.env` files.
+- Use a GitHub account (`gh auth status`) where creating a private repo is fine; the run never
+  touches other repos.
+- For more isolation, run it in a separate user account, a VM or a container.
+- It never uploads to stores, deploys, creates accounts or keys, or installs on a physical phone.
+- The product manager reads public web pages during research and is told to treat them as data
+  only; still, prompt injection from a web page is a risk with any agent that browses.
+- Report security problems privately, see [SECURITY.md](SECURITY.md).
+
+## What a run looks like
+
+Discovery takes about 30–45 minutes with you. The build then takes roughly 20–30 minutes per task,
+so a focused single app (about 12 tasks) is a few hours and a large product a long day. The
+checkpoint shows the expected task count, so you can cut scope before anything is built. Every
+task is committed and pushed as it finishes, and an interrupted run continues with `resume`.
 
 ## Install
 
@@ -108,6 +169,9 @@ git clone https://github.com/abid-hasan/product-factory.git
 cd product-factory
 ./install.sh            # installs for every tool it finds (Claude Code, Codex)
 ```
+
+On Windows, run `py install.py` instead of `./install.sh` (the skill is copied; `--link` needs
+Developer Mode).
 
 | Option | Effect |
 |---|---|
@@ -125,13 +189,14 @@ What goes where:
 The agents are generated from one source — `skills/product-factory/roles/team.json` (names, models)
 and one `.md` per role (instructions) — so both tools always get identical instructions. After
 changing a role or pulling an update, run `./install.sh` again. Existing files that the installer
-did not create are kept as `*.bak-<timestamp>`.
+did not create are moved to `product-factory-backups/` next to the agents folder, never deleted.
 
 ## Usage
 
 | | Claude Code | Codex |
 |---|---|---|
-| Start | `/product-factory A to-do app in Flutter, as good as the best to-do apps.` | `$product-factory A to-do app in Flutter, …` |
+| Start | `/product-factory A to-do app, as good as the best to-do apps.` | `$product-factory A to-do app, …` |
+| Start, with a stack in mind | `/product-factory A team expense tracker. React front end, Django back end.` | `$product-factory A team expense tracker. …` |
 | Approve at the checkpoint | `build` | `build` |
 | Continue after a stop | `/product-factory resume` | `$product-factory resume` |
 | Session model | Opus, effort High | gpt-6.2-astra, effort high |
@@ -149,10 +214,10 @@ it has passed, the team stops starting features and finishes release prep and th
 ## Guardrails
 
 - Works only in an empty folder; never touches an existing project.
-- Never uploads to a store, never creates signing keys, certificates or store accounts, never writes
-  secrets into the repo.
-- Never installs on a physical phone — Android emulator, iOS Simulator and the local Mac only.
-- Commit messages and repo text never mention AI or the tools used.
+- Never uploads to a store or deploys to a server, never creates signing keys, certificates, store
+  or hosting accounts, never writes secrets into the repo (only `.env.example`).
+- Never installs on a physical phone and never tests against a live server — emulator, simulator,
+  browser and local servers only.
 - No test files: the app is tested by the QA agent on emulators and by you.
 - Decisions the agents had to make alone are logged in `DECISIONS.md` and listed in the report.
 - Stops starting features after three blocked tasks in a row, so release prep and the report always
@@ -160,11 +225,16 @@ it has passed, the team stops starting features and finishes release prep and th
 
 ## Known limits
 
-- iOS and macOS QA is a launch smoke test (opens on the right screen, no crash, no broken layout);
-  full tap-through testing runs on Android, because the iOS Simulator has no command-line tapping.
+- iOS, macOS, Windows and Linux QA is a launch smoke test (opens on the right screen, no crash, no
+  broken layout); full click-through testing runs on Android, the web, the API and the command line.
+- A platform this computer's OS cannot build (iOS and macOS off a Mac, Windows off Windows) gets
+  its code and packaging config; the build runs on that OS.
 - Apple release builds are unsigned; you archive and sign them in Xcode.
-- Windows: code and MSIX config are ready; the build runs on a Windows PC.
-- One run ships a focused v1 (the PRD's P0 list), not parity with mature products.
+- Nothing is deployed: the web and API come with build and deploy files, and you choose the host.
+- No success-rate data yet: results depend on the idea, the stack and the models. Read the report
+  and test before you ship.
+- One run ships a focused v1 (the PRD's P0 list), not parity with mature products. A product with
+  several components (web + API + app) gets fewer features per run than a single app.
 - Model names are current as of Dec 2026; update `roles/team.json` when newer models ship.
 
 ## Repository layout
@@ -176,11 +246,17 @@ skills/product-factory/
 │   ├── runtime-claude.md        how to run in Claude Code
 │   ├── runtime-codex.md         how to run in Codex
 │   ├── build.md                 Half 2 step by step
-│   └── release.md               release and store prep rules
+│   ├── surfaces.md              per platform: where it builds, how QA drives it
+│   └── release.md               release, store and deploy prep rules
 ├── roles/                       team.json + one instruction file per role
-└── templates/                   IDEA, PRD, DESIGN, TASKS, STATE, DECISIONS, REPORT, RELEASE
+└── templates/                   IDEA, PRD, DESIGN, STACK, TASKS, STATE, DECISIONS, REPORT, RELEASE
 docs/USAGE.bn.md                 Bangla usage guide
+docs/MODELS.md                   why these models (dated)
 install.py, install.sh           installer for Claude Code and Codex
 ```
 
-See [CHANGELOG.md](CHANGELOG.md) for changes.
+See [CHANGELOG.md](CHANGELOG.md) for changes and [CONTRIBUTING.md](CONTRIBUTING.md) to help.
+
+## License
+
+[MIT](LICENSE)

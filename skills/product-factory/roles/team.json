@@ -18,7 +18,7 @@
     "pf-architect": {
       "role": "architect.md",
       "kind": "brain",
-      "description": "Software architect (brain) for the product-factory skill. Creates the Flutter project skeleton, architecture, theme from design tokens, project rules and the TASKS.md build plan. Use only when the product-factory orchestrator briefs it.",
+      "description": "Software architect (brain) for the product-factory skill. Proposes the components and stack (STACK.md), then creates the project skeleton in any stack, architecture, theme from design tokens, project rules and the TASKS.md build plan. Use only when the product-factory orchestrator briefs it.",
       "claude": { "model": "opus", "effort": "medium" },
       "codex": { "model": "gpt-6.2-astra", "effort": "medium" }
     },
@@ -39,28 +39,28 @@
     "pf-coder": {
       "role": "coder.md",
       "kind": "worker",
-      "description": "Flutter coder (worker) for the product-factory skill. Implements exactly one M-size task from TASKS.md following the design and architecture docs. Never commits. Use only when the product-factory orchestrator briefs it.",
+      "description": "Coder (worker) for the product-factory skill, any stack. Implements exactly one M-size task from TASKS.md following the design and architecture docs. Never commits. Use only when the product-factory orchestrator briefs it.",
       "claude": { "model": "sonnet", "effort": "medium" },
       "codex": { "model": "gpt-6.2-sol", "effort": "medium" }
     },
     "pf-coder-light": {
       "role": "coder.md",
       "kind": "worker",
-      "description": "Flutter coder (worker) for small S-size tasks in the product-factory skill: one screen or widget, no new data. Never commits. Use only when the product-factory orchestrator briefs it.",
+      "description": "Coder (worker) for small S-size tasks in the product-factory skill, any stack: one screen, widget or endpoint, no new data. Never commits. Use only when the product-factory orchestrator briefs it.",
       "claude": { "model": "sonnet", "effort": "low" },
       "codex": { "model": "gpt-6.2-sol", "effort": "low" }
     },
     "pf-qa": {
       "role": "qa.md",
       "kind": "worker",
-      "description": "QA tester (worker) for the product-factory skill. Runs the app on the Android emulator (interactive, via adb), iOS Simulator and macOS (launch smoke test), takes screenshots and reports pass/fail per step. Never edits app code. Use only when the product-factory orchestrator briefs it.",
+      "description": "QA tester (worker) for the product-factory skill. Runs the product the way a user would: Android emulator via adb, web in a browser driver, API via real HTTP requests, CLI via the shell, iOS Simulator and desktop as launch smoke tests. Saves evidence and reports pass/fail per step. Never edits product code. Use only when the product-factory orchestrator briefs it.",
       "claude": { "model": "sonnet", "effort": "medium" },
       "codex": { "model": "gpt-6.2-sol", "effort": "medium" }
     },
     "pf-release": {
       "role": "release.md",
       "kind": "worker",
-      "description": "Release engineer (worker) for the product-factory skill. Prepares icons, splash, release builds, store listings, screenshots, privacy policy draft and RELEASE.md so the user only signs and uploads. Never uploads or creates signing keys. Use only when the product-factory orchestrator briefs it.",
+      "description": "Release engineer (worker) for the product-factory skill. Prepares icons, release builds, store listings, deploy files (Docker, env lists), screenshots, privacy policy draft and RELEASE.md so the user only signs, uploads and deploys. Never uploads, deploys or creates signing keys or accounts. Use only when the product-factory orchestrator briefs it.",
       "claude": { "model": "sonnet", "effort": "low" },
       "codex": { "model": "gpt-6.2-sol", "effort": "low" }
     }
