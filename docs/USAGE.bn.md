@@ -6,6 +6,62 @@ Product Factory দিয়ে এক-দুই লাইনের আইডি
 
 ---
 
+## পুরো কাজটা এক নজরে
+
+হলুদ ধাপগুলো তোমার, নীল ধাপগুলো এজেন্টদের।
+
+```mermaid
+flowchart TD
+    subgraph withyou ["প্রথম ভাগ · তুমি সামনে থাকবে, ৪৫ মিনিটের মতো"]
+        direction TB
+        idea(["তুমি: এক-দুই লাইনে অ্যাপের আইডিয়া দাও"])
+        pm["প্রোডাক্ট ম্যানেজার<br/>অন্য অ্যাপ ঘেঁটে ফিচার লিস্ট বানায়"]
+        designer["ডিজাইনার<br/>ঠিক করে অ্যাপ দেখতে কেমন হবে"]
+        approve(["তুমি: প্ল্যান দেখে build লেখো"])
+        idea --> pm --> designer --> approve
+    end
+    subgraph withoutyou ["দ্বিতীয় ভাগ · তোমাকে ছাড়াই চলবে"]
+        direction TB
+        build["টিম একটা একটা করে<br/>ফিচার বানায়"]
+        release["স্টোরের ফাইল রেডি হয়:<br/>আইকন, লেখা, build"]
+        build --> release
+    end
+    withyou --> withoutyou
+    withoutyou --> done(["তুমি: REPORT.md পড়ো, ফোনে চালাও, পাবলিশ করো"])
+
+    classDef you fill:#fff4c2,stroke:#b7791f,color:#1a202c
+    classDef team fill:#e3efff,stroke:#2b6cb0,color:#1a202c
+    class idea,approve,done you
+    class pm,designer,build,release team
+```
+
+দ্বিতীয় ভাগে প্রতিটা ফিচার এভাবে বানানো হয়:
+
+```mermaid
+flowchart TD
+    code["কোডার ফিচারটা বানায়"]
+    checks["তিনটা চেক<br/>১. build এ কোনো error নেই<br/>২. রিভিউয়ার কোড ঠিক বলেছে<br/>৩. টেস্টার emulator এ চালিয়ে দেখেছে"]
+    passed{"সব পাস?"}
+    saved(["GitHub এ সেভ, পরের ফিচার"])
+    fix["কোডার সমস্যাগুলো ঠিক করে"]
+    skip(["রেখে দেওয়া হয়, REPORT.md তে লেখা থাকে"])
+
+    code --> checks --> passed
+    passed -- "হ্যাঁ" --> saved
+    passed -- "না" --> fix
+    fix -- "আবার চেক" --> checks
+    fix -. "৩ বার চেষ্টার পরেও না হলে" .-> skip
+
+    classDef team fill:#e3efff,stroke:#2b6cb0,color:#1a202c
+    classDef good fill:#dcfce7,stroke:#2f855a,color:#1a202c
+    classDef bad fill:#fde2e2,stroke:#c53030,color:#1a202c
+    class code,checks,fix,passed team
+    class saved good
+    class skip bad
+```
+
+---
+
 ## মূল ব্রেইন কে, কাজ করে কারা
 
 **মূল ব্রেইন** হলো তোমার সেশন। Claude এ মডেল দিবে **Opus**, Codex এ **gpt-6.2-astra**। দুইটাতেই effort **High**।

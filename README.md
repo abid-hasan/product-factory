@@ -15,22 +15,59 @@ for you to do.
 
 ## How it works
 
+Yellow steps are yours, blue steps are done by the agents.
+
+```mermaid
+flowchart TD
+    subgraph withyou ["Part 1 · you are there, about 45 minutes"]
+        direction TB
+        idea(["You: describe the app in a line or two"])
+        pm["Product manager researches similar apps<br/>and writes the feature list"]
+        designer["Designer decides how the app looks"]
+        approve(["You: read the plan, then say build"])
+        idea --> pm --> designer --> approve
+    end
+    subgraph withoutyou ["Part 2 · runs without you"]
+        direction TB
+        build["The team builds the app,<br/>one feature at a time"]
+        release["Store files are prepared:<br/>icons, store text, builds"]
+        build --> release
+    end
+    withyou --> withoutyou
+    withoutyou --> done(["You: read REPORT.md, test on a phone, publish"])
+
+    classDef you fill:#fff4c2,stroke:#b7791f,color:#1a202c
+    classDef team fill:#e3efff,stroke:#2b6cb0,color:#1a202c
+    class idea,approve,done you
+    class pm,designer,build,release team
 ```
-  you ──► /product-factory "idea"        (Codex: $product-factory "idea")
-            │
-            ▼
-  ┌──────────── Half 1 · Discovery (you are present, ~30–45 min) ────────────┐
-  │  Intake ─► Research ─► PRD ─► Design ─► CHECKPOINT (you approve: build)   │
-  └───────────────────────────────────────────────────────────────────────────┘
-            │
-            ▼
-  ┌───────────────── Half 2 · Build (runs without you) ───────────────────────┐
-  │  Skeleton + private repo                                                   │
-  │  Per task:  coder ─► analyze/build ─► reviewer ─► QA ─► commit + push      │
-  │               ▲________ fix list, at most 3 rounds ________|               │
-  │  Design QA ─► Release prep ─► REPORT.md                                    │
-  └────────────────────────────────────────────────────────────────────────────┘
+
+How each feature gets built in Part 2:
+
+```mermaid
+flowchart TD
+    code["Coder writes the feature"]
+    checks["Three checks<br/>1. it builds without errors<br/>2. the reviewer approves the code<br/>3. QA sees it work on the emulator"]
+    passed{"All passed?"}
+    saved(["Saved to GitHub, next feature"])
+    fix["Coder fixes what was reported"]
+    skip(["Set aside and listed in REPORT.md"])
+
+    code --> checks --> passed
+    passed -- "yes" --> saved
+    passed -- "no" --> fix
+    fix -- "try again" --> checks
+    fix -. "after 3 failed tries" .-> skip
+
+    classDef team fill:#e3efff,stroke:#2b6cb0,color:#1a202c
+    classDef good fill:#dcfce7,stroke:#2f855a,color:#1a202c
+    classDef bad fill:#fde2e2,stroke:#c53030,color:#1a202c
+    class code,checks,fix,passed team
+    class saved good
+    class skip bad
 ```
+
+Start with `/product-factory <idea>` in Claude Code or `$product-factory <idea>` in Codex.
 
 The checkpoint exists because a wrong product direction wastes the whole build; ten minutes of
 review on the PRD and design is the cheapest place to catch it.
