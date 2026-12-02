@@ -3,7 +3,7 @@ name: product-factory
 description: Turn a short product idea into a researched, designed, built and release-ready product with a team of role subagents (PM, designer, architect, coder, reviewer, QA, release). Works for any platform and stack — mobile, desktop, web, API or CLI; the agents propose platforms and stack, the user decides at one short checkpoint, then the build runs unattended. Claude Code and Codex. Use for /product-factory or $product-factory, "build me a new app from this idea", "turn this idea into a finished product", "R&D করে একটা অ্যাপ বানিয়ে রাখো", or a rough product idea the user wants built end to end. Not for adding features to an existing project.
 argument-hint: "<short idea> | build | resume"
 metadata:
-  version: 3.1.0
+  version: 3.1.1
 ---
 
 # Product Factory

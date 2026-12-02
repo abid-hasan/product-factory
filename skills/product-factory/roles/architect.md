@@ -49,7 +49,12 @@ out wrong while you build, fix it in STACK.md and say so in your report.
    `docs/product/design/mockups/` show how they look together) in the stack's own theme system (light + dark colours, type
    scale, spacing, radius). UI code must read from the theme, never hard-code colours or sizes.
 4. App shell for each UI component: entry point, theme, i18n, router, an empty home screen,
-   responsive breakpoints. For an `api`: server entry, config from env, health endpoint, database
+   responsive breakpoints, and the app's identity from the start, so every QA screenshot and
+   notification shows the real product: the display name and package / bundle id from IDEA.md on
+   every platform, the launcher icon generated from `docs/product/assets/icon.svg` (render a
+   1024×1024 PNG, keep it in the repo, then use the stack's icon tool or resize; Android adaptive
+   icon, iOS without alpha, web favicon and manifest icons), and a splash or loading screen in the
+   DESIGN background colour where the platform has one. For an `api`: server entry, config from env, health endpoint, database
    connection, migrations, `.env.example`, a dev seed.
 5. Strict lint and type-check config for each component, and a `.gitignore` that covers build
    output, dependencies, virtualenvs, `.env`, local databases (`*.sqlite3`, `*.db`), uploaded media,

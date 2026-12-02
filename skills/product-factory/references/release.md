@@ -6,14 +6,13 @@ or secret anywhere. Build commands come from `docs/product/STACK.md`; this file 
 platform needs. Do only the sections for platforms in IDEA.md.
 
 ## App identity (any platform with a UI)
-- Icon: take `docs/product/assets/icon.svg` (from the designer; if missing, make a simple one from
-  DESIGN.md colours). Render a 1024×1024 PNG with whatever works here (`rsvg-convert`,
-  `qlmanage -t -s 1024`, `sips`, or a Node/Python package), then generate every size the platforms
-  need — with the stack's usual icon tool when it has one, otherwise by resizing. Android adaptive
-  icon included; web gets favicon, apple-touch-icon and the manifest icons.
-- Splash or loading screen with the DESIGN background colour where the platform has one.
-- Version `1.0.0` (build number 1) in every component's manifest. Display name and package / bundle
-  id from IDEA.md on every platform.
+- The architect set the name, launcher icon and splash in the skeleton. Check them on every
+  platform; fix anything missing the same way (render `docs/product/assets/icon.svg` to a
+  1024×1024 PNG, then the stack's icon tool or resizing).
+- Add what only the stores need: the 512×512 Play icon, the 1024×1024 App Store icon without alpha,
+  the Play feature graphic (1024×500) and the Microsoft Store tiles, as the platforms in IDEA.md
+  require.
+- Version `1.0.0` (build number 1) in every component's manifest.
 
 ## Builds
 Binaries (AAB, apps, installers, packages) go to `release/builds/`, which is gitignored and stays on

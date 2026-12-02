@@ -22,6 +22,8 @@ Every command (install, gates, run, build) comes from the component's section in
      database schema and migrations, auth if the PRD needs it, a health endpoint, `.env.example`
    - the theme built from DESIGN.md tokens (light and dark) in the stack's own theme system, nothing
      hard-coded in UI code
+   - the app's name, launcher icon (from `docs/product/assets/icon.svg`) and splash on every
+     platform, so QA screenshots and notifications show the real product from the first task
    - strict lint and type-check config for each component
    - `.gitignore` covering build output, dependencies, virtualenvs, `.env`, local databases
      (`*.sqlite3`, `*.db`), uploaded media, signing files (`key.properties`, `*.jks`, `*.keystore`),

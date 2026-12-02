@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.1.1 — 2026-12-02
+
+- The app's name, launcher icon and splash are set in the skeleton instead of at release prep, so
+  QA screenshots and notifications show the real product from the first task (the to-do run showed
+  the Flutter logo on iOS and in notifications for the whole build). Release prep now only checks
+  them and adds the store-only sizes.
+
 ## 3.1.0 — 2026-12-02
 
 - **Design mockups at the checkpoint.** The designer now draws the 4–6 key screens (plus the main
