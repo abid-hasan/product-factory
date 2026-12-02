@@ -1,7 +1,7 @@
 # Idea
 
 ## In the user's words
-<the two lines, verbatim>
+<the idea, verbatim>
 
 ## Product
 - App name:
@@ -18,9 +18,13 @@
 - Languages:
 - Android upload keystore path: <path or "none">
 
-## Accounts and machine (defaults — change per machine or team)
-- GitHub owner: abid-hasan  → repo: <owner>/<repo-name> (private)
-- Play Console: organization account
-- Android emulator AVD: Medium_Phone (serial emulator-5554)
-- iOS simulator: iPhone 17 Pro
-- Android SDK: ~/Library/Android/sdk
+## Run
+- Time budget: <"none" | "N hours" | "by HH:MM">  (started: <date time>)
+- Tool: Claude Code | Codex
+
+## Accounts and machine (detected at intake)
+- GitHub owner: <active gh account> → repo: <owner>/<repo-name> (private)
+- Store accounts: <e.g. Play Console organization account>
+- Android SDK: <path>
+- Android emulator AVD: <name> (serial emulator-5554 once booted)
+- iOS simulator: <name>

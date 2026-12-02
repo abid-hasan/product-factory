@@ -1,9 +1,9 @@
 # Design language — <App name>
 
-## সংক্ষেপে (Bangla, for the checkpoint)
-- কেমন ফিল:
-- মূল রং আর ফন্ট:
-- কোন অ্যাপ থেকে কী শেখা, কোথায় নিজেদের মতো:
+## Summary (in the user's language — the user approves from this)
+- Look and feel:
+- Main colours and fonts:
+- What we learned from which apps, and where we are our own:
 
 ## Principles (3–5, each with a "so we do X, not Y")
 

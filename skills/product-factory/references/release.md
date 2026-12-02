@@ -1,6 +1,6 @@
 # Release prep (for pf-release)
 
-Goal: in the morning the user only signs, uploads and clicks submit. Everything else is ready.
+Goal: when the user comes back, they only sign, upload and click submit. Everything else is ready.
 You never upload, never create signing keys, never write a password anywhere.
 
 ## App identity
@@ -15,7 +15,7 @@ You never upload, never create signing keys, never write a password anywhere.
 | Platform | Command | Note |
 |---|---|---|
 | Android | `flutter build appbundle --release` | If IDEA.md gives a keystore path, wire `android/key.properties` (gitignored) to it; otherwise leave the signingConfig ready but unsigned and say so. |
-| iOS | `flutter build ios --release --no-codesign` | User archives + signs in Xcode in the morning. |
+| iOS | `flutter build ios --release --no-codesign` | The user archives and signs in Xcode. |
 | macOS | `flutter build macos --release` | Unsigned; user signs + uploads via Xcode. Check sandbox entitlements match the features. |
 | Windows | none on this Mac | Make sure `windows/` exists and the `msix` dev dependency + `msix_config` in pubspec are filled, so a Windows PC only runs `dart run msix:create`. |
 

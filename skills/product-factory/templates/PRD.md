@@ -1,11 +1,11 @@
 # PRD — <App name>
 
-## সংক্ষেপে (Bangla, for the checkpoint)
-- অ্যাপটা কী:
-- কার জন্য:
-- আজ রাতে যা থাকবে (P0):
-- পরে যা আসবে:
-- অন্যদের থেকে আলাদা কোথায়:
+## Summary (in the user's language — the user approves from this)
+- What the app is:
+- Who it is for:
+- Ships in this run (P0):
+- Comes later:
+- How it differs from the rest:
 
 ## Problem and users
 ## Positioning
@@ -16,7 +16,7 @@ What we copy as table stakes, where we win (from RESEARCH.md, with sources).
 |---|---|---|---|
 | F01 | | P0 | |
 
-P0 = ships tonight, the app is useless without it. P1 = tonight if time allows. P2 = later.
+P0 = ships in this run, the app is useless without it. P1 = this run if time allows. P2 = later.
 
 ## User stories
 ### F01 — <feature>

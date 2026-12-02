@@ -1,12 +1,13 @@
 # Product Factory
 
-**From a two-line idea to a researched, designed, built and release-ready Flutter app — overnight.**
+**From a short idea to a researched, designed, built and release-ready Flutter app — while you do something else.**
 
-Product Factory is a Claude Code skill plus a team of seven role agents. You hand over a rough idea
-before you leave; a product manager researches the market, a designer defines the design language,
-you approve both in ten minutes, and the team builds, reviews, tests and packages the app while you
-are away. In the morning you get a working app, store-ready assets and a report that tells you
-exactly what is left for you to do.
+Product Factory is an agent skill for **Claude Code** and **Codex**, plus a team of nine role agents.
+You describe an app in a line or two. A product manager researches the market, a designer defines
+the design language, and you approve both in about ten minutes. Then the team builds, reviews, tests
+and packages the app on its own — whether you go back to other work, into a meeting, or home. When
+it finishes you get a working app, store-ready assets and a report that says exactly what is left
+for you to do.
 
 > বাংলায় সহজ ব্যবহার-নির্দেশিকা: [docs/USAGE.bn.md](docs/USAGE.bn.md)
 
@@ -15,58 +16,70 @@ exactly what is left for you to do.
 ## How it works
 
 ```
-  you ──► /product-factory "idea"
+  you ──► /product-factory "idea"        (Codex: $product-factory "idea")
             │
             ▼
-  ┌─────────────── Half 1 · Discovery (you are present, ~30–45 min) ───────────────┐
-  │  Intake ─► Research ─► PRD ─► Design ─► CHECKPOINT  (you review, reply "build") │
-  └──────────────────────────────────────────────────────────────────────────────────┘
+  ┌──────────── Half 1 · Discovery (you are present, ~30–45 min) ────────────┐
+  │  Intake ─► Research ─► PRD ─► Design ─► CHECKPOINT (you approve: build)   │
+  └───────────────────────────────────────────────────────────────────────────┘
             │
             ▼
-  ┌─────────────────── Half 2 · Build (unattended, overnight) ──────────────────────┐
-  │  Skeleton + private repo                                                         │
-  │  Build loop per task:  coder ─► analyze/build ─► reviewer ─► QA ─► commit+push   │
-  │                          ▲___________ fix list (max 3 rounds) ___________|       │
-  │  Design QA ─► Release prep ─► MORNING_REPORT.md                                  │
-  └──────────────────────────────────────────────────────────────────────────────────┘
+  ┌───────────────── Half 2 · Build (runs without you) ───────────────────────┐
+  │  Skeleton + private repo                                                   │
+  │  Per task:  coder ─► analyze/build ─► reviewer ─► QA ─► commit + push      │
+  │               ▲________ fix list, at most 3 rounds ________|               │
+  │  Design QA ─► Release prep ─► REPORT.md                                    │
+  └────────────────────────────────────────────────────────────────────────────┘
 ```
 
-The checkpoint exists because a wrong product direction wastes a whole night of code; ten minutes
-of review on the PRD and design is the cheapest place to catch it.
+The checkpoint exists because a wrong product direction wastes the whole build; ten minutes of
+review on the PRD and design is the cheapest place to catch it.
 
 ## The team: brains and workers
 
-Brains decide and judge, so they run on Opus. Workers carry out a clear brief, so they run on the
-cheaper Sonnet. The orchestrator picks the model and effort per task size.
+Brains decide and judge, so they run on each tool's strongest model. Workers carry out a clear
+brief, so they run on the everyday coding model. The orchestrator picks the coder and reviewer by
+task size.
 
-| Role | Agent | Model · effort | Type | Responsibility |
+| Role | Agent | Type | Claude Code | Codex |
 |---|---|---|---|---|
-| Orchestrator | main session | Opus · High | Brain | Runs every phase, briefs agents, keeps state, commits and pushes. Writes no app code. |
-| Product manager | `pf-pm` | Opus · High | Brain | Competitor research, feature matrix, PRD with P0/P1/P2 priorities |
-| Designer | `pf-designer` | Opus · Medium | Brain | Design language, tokens, screen specs, app icon; design QA on screenshots |
-| Architect | `pf-architect` | Opus · Medium | Brain | Stack, project skeleton, theme from tokens, project rules, task plan |
-| Reviewer | `pf-reviewer` | Opus · Medium (High for large tasks) | Brain | Independent code review against task, PRD and design. Read-only. |
-| Coder | `pf-coder` | Sonnet · Low (small) / Medium | Worker | Implements one task at a time. Never commits. |
-| QA tester | `pf-qa` | Sonnet · Medium | Worker | Runs the app, taps through steps, screenshots, pass/fail |
-| Release | `pf-release` | Sonnet · Low | Worker | Icons, splash, builds, store listings, screenshots, release checklist |
+| Orchestrator | your session | Brain | Opus · High | gpt-6.2-astra · High |
+| Product manager | `pf-pm` | Brain | Opus · High | gpt-6.2-astra · High |
+| Designer | `pf-designer` | Brain | Opus · Medium | gpt-6.2-astra · Medium |
+| Architect | `pf-architect` | Brain | Opus · Medium | gpt-6.2-astra · Medium |
+| Reviewer | `pf-reviewer` | Brain | Opus · Medium | gpt-6.2-astra · Medium |
+| Reviewer, large tasks | `pf-reviewer-deep` | Brain | Opus · High | gpt-6.2-astra · High |
+| Coder | `pf-coder` | Worker | Sonnet · Medium | gpt-6.2-sol · Medium |
+| Coder, small tasks | `pf-coder-light` | Worker | Sonnet · Low | gpt-6.2-sol · Low |
+| QA tester | `pf-qa` | Worker | Sonnet · Medium | gpt-6.2-sol · Medium |
+| Release | `pf-release` | Worker | Sonnet · Low | gpt-6.2-sol · Low |
+
+**Why these Codex models.** On public benchmarks (Nov 2026), GPT-6.2 Astra sits between Claude Opus 5.5
+and Fable 5.2 on overall intelligence (Artificial Analysis index: Fable 65, Astra 62, Opus 58),
+ahead of Opus on agentic and science tasks and behind it on hard coding and computer use; it costs
+about twice Opus per token. GPT-6.2 Sol matches Claude Sonnet 5.5 on price ($2 / $10 per million
+tokens) and overall score (57 vs 56), a few points behind on terminal coding. Astra therefore takes
+the brain roles and Sol the worker roles. GPT-6.1 Terra was considered for QA and dropped: it scores
+roughly ten points below Sol on agentic coding.
 
 Reviewers and QA never see the coder's own summary — they check the diff and the running app
-independently.
+independently. Only the orchestrator talks to you and to the agents.
 
-## What you get in the morning
+## What you get
 
 ```
 <your-app>/
 ├── lib/ …                      the Flutter app (Android, iOS, macOS, Windows)
+├── AGENTS.md / CLAUDE.md       project rules, so either tool can keep working on it
 ├── docs/product/
-│   ├── MORNING_REPORT.md       start here: what to do, what got built, what is blocked
+│   ├── REPORT.md               start here: what to do, what got built, what is blocked
 │   ├── RESEARCH.md  PRD.md  DESIGN.md  ARCHITECTURE.md
 │   ├── TASKS.md  DECISIONS.md  STATE.md
 │   └── qa/<task>/*.png         screenshots from every test
 └── release/
     ├── RELEASE.md              per-store checklist
     ├── builds/                 AAB, unsigned iOS and macOS builds
-    ├── store/<store>/          listing text + screenshots per store
+    ├── store/<store>/          listing text and screenshots per store
     └── privacy-policy.md
 ```
 
@@ -74,42 +87,61 @@ independently.
 
 | Need | Why |
 |---|---|
-| Claude Code (desktop app or CLI) with Opus and Sonnet | runs the skill and agents |
+| Claude Code and/or Codex, with the models above | runs the skill and the agents |
+| Codex only: multi-agent enabled (`/experimental`) | lets the orchestrator spawn agents |
 | macOS with Xcode | iOS and macOS builds, iOS Simulator |
 | Flutter SDK on `PATH` | the app |
-| Android SDK + an emulator AVD | interactive QA |
-| `gh` CLI signed in to the repo owner's account | creates the private repo |
-| A Windows PC (later, optional) | Windows builds — Flutter cannot cross-compile them |
+| Android SDK with at least one emulator (AVD) | interactive QA |
+| `gh` CLI signed in | creates the private repo under your account |
+| A Windows PC, later and optional | Windows builds — Flutter cannot cross-compile them |
 
-Machine-specific values (GitHub owner, Android AVD, iOS simulator, SDK path) live in the project's
-`docs/product/IDEA.md`. Defaults are in
-[`skills/product-factory/templates/IDEA.md`](skills/product-factory/templates/IDEA.md) — change
-them there once for your machine or team.
+The GitHub account, emulator and simulator are detected at the start of each run and written to the
+project's `docs/product/IDEA.md`; nothing machine-specific is hard-coded.
 
 ## Install
 
 ```bash
 git clone https://github.com/abid-hasan/product-factory.git
 cd product-factory
-./install.sh          # copies into ~/.claude/skills and ~/.claude/agents
-./install.sh --link   # or symlink, so `git pull` updates the installed skill
+./install.sh            # installs for every tool it finds (Claude Code, Codex)
 ```
 
-Restart Claude Code (or start a new session) and `/product-factory` appears in the skill list.
+| Option | Effect |
+|---|---|
+| `--link` | symlink the skill instead of copying it, so `git pull` updates it |
+| `--claude` / `--codex` | install for one tool only |
+| `--uninstall` | remove the skill and agents |
+
+What goes where:
+
+| | Claude Code | Codex |
+|---|---|---|
+| Skill | `~/.claude/skills/product-factory/` | `~/.agents/skills/product-factory/` |
+| Agents | `~/.claude/agents/pf-*.md` | `~/.codex/agents/pf-*.toml` |
+
+The agents are generated from one source — `skills/product-factory/roles/team.json` (names, models)
+and one `.md` per role (instructions) — so both tools always get identical instructions. After
+changing a role or pulling an update, run `./install.sh` again. Existing files that the installer
+did not create are kept as `*.bak-<timestamp>`.
 
 ## Usage
 
-```
-/product-factory A to-do app in Flutter, as good as the best to-do apps in the world.
-/product-factory build      # at the checkpoint, approves the plan and starts the night
-/product-factory resume     # continue after a crash, a usage limit or in a new session
-```
+| | Claude Code | Codex |
+|---|---|---|
+| Start | `/product-factory A to-do app in Flutter, as good as the best to-do apps.` | `$product-factory A to-do app in Flutter, …` |
+| Approve at the checkpoint | `build` | `build` |
+| Continue after a stop | `/product-factory resume` | `$product-factory resume` |
+| Session model | Opus, effort High | gpt-6.2-astra, effort high |
 
-Before you leave at the checkpoint:
+Before you leave the run alone, at the checkpoint:
 
-1. Set the session's permission mode to **Bypass**, otherwise the night stops at the first prompt.
-2. Keep the Mac awake.
-3. Keep the Android emulator available (QA starts it if it is not running).
+- **Claude Code:** permission mode **Bypass permissions**.
+- **Codex:** `/permissions` → **Full Access** (or start Codex with
+  `--dangerously-bypass-approvals-and-sandbox` in the project folder).
+- Keep the computer awake and the session open.
+
+An optional time budget ("finish within 6 hours", "by 14:00") can be given at intake; when 80 % of
+it has passed, the team stops starting features and finishes release prep and the report.
 
 ## Guardrails
 
@@ -117,33 +149,35 @@ Before you leave at the checkpoint:
 - Never uploads to a store, never creates signing keys, certificates or store accounts, never writes
   secrets into the repo.
 - Never installs on a physical phone — Android emulator, iOS Simulator and the local Mac only.
-- Commit messages and repo text never mention AI or tools.
-- No test files: the generated app is tested manually and by the QA agent on emulators.
-- Decisions the agents had to make alone are logged in `DECISIONS.md` and surfaced in the report.
-- Stops starting new features at 05:30 or after three blocked tasks in a row, so release prep and
-  the report always get done.
+- Commit messages and repo text never mention AI or the tools used.
+- No test files: the app is tested by the QA agent on emulators and by you.
+- Decisions the agents had to make alone are logged in `DECISIONS.md` and listed in the report.
+- Stops starting features after three blocked tasks in a row, so release prep and the report always
+  get done.
 
 ## Known limits
 
-- iOS and macOS QA is a launch smoke test (opens, correct first screen, no crash); full tap-through
-  testing runs on Android only, because the iOS Simulator has no built-in command-line tapping.
-- Release builds for Apple platforms are unsigned; you archive and sign in Xcode.
-- Windows: the code and MSIX config are ready; the build runs on a Windows PC.
-- One night ships a focused v1 (the PRD's P0 list), not feature parity with mature products.
+- iOS and macOS QA is a launch smoke test (opens on the right screen, no crash, no broken layout);
+  full tap-through testing runs on Android, because the iOS Simulator has no command-line tapping.
+- Apple release builds are unsigned; you archive and sign them in Xcode.
+- Windows: code and MSIX config are ready; the build runs on a Windows PC.
+- One run ships a focused v1 (the PRD's P0 list), not parity with mature products.
+- Model names are current as of Dec 2026; update `roles/team.json` when newer models ship.
 
 ## Repository layout
 
 ```
 skills/product-factory/
-├── SKILL.md                 orchestrator instructions
-├── references/build.md      Half 2 step by step
-├── references/release.md    release and store prep rules
-└── templates/               IDEA, PRD, DESIGN, TASKS, STATE, DECISIONS, MORNING_REPORT, RELEASE
-agents/                      pf-pm, pf-designer, pf-architect, pf-reviewer, pf-coder, pf-qa, pf-release
-docs/USAGE.bn.md             Bangla usage guide
-install.sh
+├── SKILL.md                     orchestrator instructions (tool-neutral)
+├── references/
+│   ├── runtime-claude.md        how to run in Claude Code
+│   ├── runtime-codex.md         how to run in Codex
+│   ├── build.md                 Half 2 step by step
+│   └── release.md               release and store prep rules
+├── roles/                       team.json + one instruction file per role
+└── templates/                   IDEA, PRD, DESIGN, TASKS, STATE, DECISIONS, REPORT, RELEASE
+docs/USAGE.bn.md                 Bangla usage guide
+install.py, install.sh           installer for Claude Code and Codex
 ```
 
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md).
+See [CHANGELOG.md](CHANGELOG.md) for changes.
