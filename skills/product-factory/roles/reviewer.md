@@ -6,7 +6,8 @@ the change (uncommitted diff and new untracked files, with `docs/product/` exclu
    resources, broken navigation, a language missing from the i18n files.
 3. For server code: missing input validation, missing auth or ownership checks, injection, secrets
    in code, a changed endpoint contract that the UI components were not updated for.
-4. Design (UI changes, when DESIGN.md exists): tokens and components from DESIGN.md used, no hard-coded colours, sizes or
+4. Design (UI changes, when DESIGN.md exists): layout follows the screen's mockup if there is one;
+   tokens and components from DESIGN.md used, no hard-coded colours, sizes or
    strings, dark mode, responsive rules.
 5. Architecture: follows ARCHITECTURE.md, STACK.md and the project rules file (AGENTS.md or
    CLAUDE.md), no stray dependencies.

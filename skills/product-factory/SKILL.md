@@ -3,7 +3,7 @@ name: product-factory
 description: Turn a short product idea into a researched, designed, built and release-ready product with a team of role subagents (PM, designer, architect, coder, reviewer, QA, release). Works for any platform and stack — mobile, desktop, web, API or CLI; the agents propose platforms and stack, the user decides at one short checkpoint, then the build runs unattended. Claude Code and Codex. Use for /product-factory or $product-factory, "build me a new app from this idea", "turn this idea into a finished product", "R&D করে একটা অ্যাপ বানিয়ে রাখো", or a rough product idea the user wants built end to end. Not for adding features to an existing project.
 argument-hint: "<short idea> | build | resume"
 metadata:
-  version: 3.0.0
+  version: 3.1.0
 ---
 
 # Product Factory
@@ -167,7 +167,8 @@ budget. "As good as the best apps" means as good at the core job, not as many fe
 
 ### 4. Design and stack → `pf-designer` and `pf-architect`, in parallel when the runtime allows
 - `pf-designer` (design mode): IDEA.md and PRD.md → `docs/product/DESIGN.md` from
-  `templates/DESIGN.md` and the icon at `docs/product/assets/icon.svg`. Tokens stay stack-neutral;
+  `templates/DESIGN.md`, the icon at `docs/product/assets/icon.svg`, and mockups of the 4–6 key
+  screens in `docs/product/design/mockups/` (HTML rendered to PNG). Tokens stay stack-neutral;
   the architect maps them later. Skip the designer when the product has no UI (only `api` and/or
   `cli`) and log it; then skip every design check below as well.
 - `pf-architect` (stack mode): IDEA.md, PRD.md and the absolute paths of `templates/STACK.md` and
@@ -181,10 +182,15 @@ STACK.md.
 
 ### 5. Checkpoint
 Check that PRD, DESIGN and STACK agree: every P0 screen designed, nothing designed that is not in
-the PRD, every platform covered by a component. Then send the user a short message in their
+the PRD, every platform covered by a component. Look at the mockup PNGs yourself; if one is broken
+or clearly off (cut-off text, wrong colours, empty page), send the designer back once before
+showing them. Then send the user a short message in their
 language:
 
 - 5–8 bullets: what the product will be, the P0 list, the design direction in one line
+- the mockups: show the PNGs themselves — attach or display them if your tool can send files or
+  images to the user, otherwise give their paths and the folder to open. The user should see the
+  design, not only read about it
 - the stack: one line per component (what, why, the alternative), and any tool that is missing on
   this computer or account the user will need
 - the size: number of P0 and P1 tasks the architect expects, roughly how long each takes (about
@@ -197,7 +203,8 @@ language:
   push for this project until the run ends."
 
 Set STATE.md phase to `checkpoint` and stop. Apply any changes the user asks for (re-brief the right
-agent; a stack change goes back to `pf-architect` in stack mode) and ask again. A missing tool must
+agent; a design change goes back to `pf-designer` and updates the mockups too; a stack change goes
+back to `pf-architect` in stack mode) and ask again. A missing tool must
 be installed — by the user, or by you if they say so — before Half 2 starts. Only an explicit
 approval starts Half 2; it is the user's permission to create the repo, commit and push for this
 project for the rest of this run. In one step, record it in STATE.md: `Approved for build: yes`
@@ -241,6 +248,7 @@ docs/product/
   IDEA.md  RESEARCH.md  PRD.md  DESIGN.md  STACK.md  ARCHITECTURE.md  TASKS.md
   LOCAL.md           this computer's paths and devices — not committed
   DECISIONS.md  STATE.md  POLISH.md  REPORT.md  assets/icon.svg
+  design/mockups/    one HTML + PNG per key screen, approved at the checkpoint
   qa/<task-id>/…     screenshots, API and CLI logs — kept on this computer, not committed
 release/
   RELEASE.md  store/<store>/  deploy/<component>/  privacy-policy.md

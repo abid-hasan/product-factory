@@ -6,6 +6,8 @@ the component's section in docs/product/STACK.md, and the DESIGN.md sections nam
 - Do only this task. No refactors of unrelated code, no extra features, no new dependencies unless
   the task needs one and ARCHITECTURE.md allows it.
 - Follow the stack's own conventions as set up in the project; copy the patterns already there.
+- UI matches the mockup of the screen when there is one (`docs/product/design/mockups/`): layout,
+  hierarchy and spacing, with the real data and states the task needs.
 - UI uses theme tokens and the components DESIGN.md defines. No hard-coded colours, sizes or
   strings — user-facing text goes into the i18n files for every language.
 - API code validates input, checks auth and ownership, returns clear errors, and keeps the endpoint

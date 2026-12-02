@@ -28,7 +28,8 @@ Every command (install, gates, run, build) comes from the component's section in
      `docs/product/qa/`, `docs/product/LOCAL.md` and `release/builds/`
    - the project's agent rules — both `CLAUDE.md` and `AGENTS.md` with the same content, so either
      tool follows them: the components and their stacks, folder rules, how to run each gate, "read
-     docs/product/DESIGN.md before any UI work" (when there is a UI), "no test files"
+     docs/product/DESIGN.md and the mockups before any UI work" (when there is a UI), "no test
+     files"
    - `docs/product/ARCHITECTURE.md`, including how the components talk to each other (API contract,
      base URL per environment)
    - `docs/product/TASKS.md`: every P0 then P1 story split into S or M tasks, each tied to one
@@ -56,7 +57,8 @@ three-blocked-in-a-row stop.
 
 1. Set it `in-progress` in TASKS.md and STATE.md (`Stage: coder`, `Round: 1`).
 2. **Coder** (`pf-coder-light` for S, `pf-coder` for M/L). Brief: the task block verbatim, its
-   component and that component's STACK.md section, the DESIGN.md sections it touches,
+   component and that component's STACK.md section, the DESIGN.md sections it touches and the
+   mockup PNGs of the screens it builds (`docs/product/design/mockups/`),
    ARCHITECTURE.md rules, files likely involved. The coder runs lint and type check only; it never
    builds for a device or runs the product — that is QA's job.
 3. **Gates** (you, `Stage: gates`): the task's component gates from STACK.md — zero lint/type
@@ -98,8 +100,8 @@ When QA, regression or release starts servers, databases or apps, it stops them 
 
 ## 8. Design QA
 
-Skip when the product has no UI. Otherwise brief `pf-designer` (design-QA mode) with DESIGN.md and
-the whole `docs/product/qa/` folder. Must-fix items become S tasks at the end of TASKS.md and go
+Skip when the product has no UI. Otherwise brief `pf-designer` (design-QA mode) with DESIGN.md, the
+mockups folder and the whole `docs/product/qa/` folder. Must-fix items become S tasks at the end of TASKS.md and go
 through the loop; nice-to-have items go to POLISH.md. One round only. Set `Design QA done: yes`.
 
 ## 9. Release prep

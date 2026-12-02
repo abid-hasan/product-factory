@@ -5,6 +5,11 @@
 - Main colours and fonts:
 - What we learned from which apps, and where we are our own:
 
+## Mockups
+`docs/product/design/mockups/` — one HTML + PNG per key screen, plus the main screen in dark mode:
+| File | Screen | Platform / size |
+|---|---|---|
+
 ## Principles (3–5, each with a "so we do X, not Y")
 
 ## Tokens

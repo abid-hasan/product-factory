@@ -45,7 +45,8 @@ out wrong while you build, fix it in STACK.md and say so in your report.
    i18n with files for every IDEA language, error handling, and for an `api`: schema, migrations,
    auth, validation, the endpoint list as a contract the UI components follow. Few dependencies;
    every package must be maintained and support all target platforms.
-3. When there is a UI, build the theme from DESIGN.md tokens in the stack's own theme system (light + dark colours, type
+3. When there is a UI, build the theme from DESIGN.md tokens (the mockups in
+   `docs/product/design/mockups/` show how they look together) in the stack's own theme system (light + dark colours, type
    scale, spacing, radius). UI code must read from the theme, never hard-code colours or sizes.
 4. App shell for each UI component: entry point, theme, i18n, router, an empty home screen,
    responsive breakpoints. For an `api`: server entry, config from env, health endpoint, database

@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.0 — 2026-12-02
+
+- **Design mockups at the checkpoint.** The designer now draws the 4–6 key screens (plus the main
+  screen in dark mode) as HTML using the exact design tokens, renders them to PNG with headless
+  Chrome, and the checkpoint shows these images — the user sees the design instead of only reading
+  DESIGN.md. Coders match the mockups, reviewers check against them, and design QA compares the
+  built screens with them. A design change at the checkpoint updates the mockups too.
+
 ## 3.0.0 — 2026-12-02
 
 Any platform, any stack, a faster build loop, and ready for public use.

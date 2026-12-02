@@ -6,7 +6,8 @@ Product Factory is an agent skill for **Claude Code** and **Codex**, plus a team
 You describe a product in a line or two. The agents suggest where it should run (phone, desktop,
 web, a backend or the command line) and which stack to build it in — a single Flutter app, or a React front end with a
 Django back end, or whatever fits. A product manager researches the market, a designer defines the
-design language, an architect proposes the stack, and you approve all three in about ten minutes.
+design language and draws mockups of the key screens, an architect proposes the stack, and you
+approve all three in about ten minutes — looking at the mockups, not just reading about them.
 Then the team builds, reviews, tests and packages it on its own — whether you go back to other work,
 into a meeting, or home. When it finishes you get a working product, store and deploy files, and a
 report that says exactly what is left for you to do.
@@ -112,6 +113,7 @@ independently. Only the orchestrator talks to you and to the agents.
 ├── docs/product/
 │   ├── REPORT.md               start here: what to do, what got built, what is blocked
 │   ├── RESEARCH.md  PRD.md  DESIGN.md  STACK.md  ARCHITECTURE.md  POLISH.md
+│   ├── design/mockups/         the key screens as HTML + PNG, approved at the checkpoint
 │   ├── TASKS.md  DECISIONS.md  STATE.md
 │   └── qa/<task>/              screenshots and API request logs from every test
 └── release/
@@ -131,7 +133,7 @@ independently. Only the orchestrator talks to you and to the agents.
 | `gh` CLI signed in | creates the private repo under your account |
 | The toolchain of the chosen stack (Flutter, Node, Python, …) | listed in `STACK.md`; anything missing is named at the checkpoint |
 | Android SDK with at least one emulator (AVD) | Android QA, when Android is a platform |
-| Google Chrome or Chromium, and Node | web QA, when the web is a platform |
+| Google Chrome or Chromium | renders the design mockups; with Node, web QA |
 | Docker, optional | a real database and the container build for an API |
 | macOS with Xcode | iOS and macOS builds and QA |
 | A Windows or Linux computer, later and optional | Windows or Linux builds |
