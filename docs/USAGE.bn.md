@@ -11,6 +11,7 @@ Product Factory দিয়ে এক-দুই লাইনের আইডি
 হলুদ তোমার কাজ, নীল এজেন্টদের।
 
 ```mermaid
+%%{init: {"flowchart": {"useMaxWidth": false}}}%%
 flowchart LR
     idea(["তুমি:<br/>আইডিয়া"]) --> pm["PM:<br/>রিসার্চ"]
     pm --> design["ডিজাইনার:<br/>ডিজাইন"]

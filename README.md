@@ -18,6 +18,7 @@ for you to do.
 Yellow is you, blue is the agents.
 
 ```mermaid
+%%{init: {"flowchart": {"useMaxWidth": false}}}%%
 flowchart LR
     idea(["You:<br/>idea"]) --> pm["PM:<br/>research"]
     pm --> design["Designer:<br/>design"]
