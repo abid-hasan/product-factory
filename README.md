@@ -15,21 +15,24 @@ for you to do.
 
 ## How it works
 
-Yellow is you, blue is the agents.
+Yellow boxes are your steps; blue boxes are done by the agents.
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": false}}}%%
 flowchart LR
     idea(["You:<br/>idea"]) --> pm["PM:<br/>research"]
     pm --> design["Designer:<br/>design"]
     design --> ok(["You:<br/>approve"])
     ok --> team["Team: build,<br/>review, test"]
     team --> done(["You: app,<br/>store files, report"])
+    done ~~~ space[" "]
+    %% "space" keeps the last box clear of GitHub's zoom buttons
 
     classDef you fill:#fff4c2,stroke:#b7791f,color:#1a202c
     classDef team fill:#e3efff,stroke:#2b6cb0,color:#1a202c
     class idea,ok,done you
     class pm,design,team team
+    classDef ghost fill:none,stroke:none
+    class space ghost
 ```
 
 You approve before anything is built: a wrong direction would waste the whole build, and ten

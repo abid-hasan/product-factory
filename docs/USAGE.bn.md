@@ -11,18 +11,21 @@ Product Factory দিয়ে এক-দুই লাইনের আইডি
 হলুদ তোমার কাজ, নীল এজেন্টদের।
 
 ```mermaid
-%%{init: {"flowchart": {"useMaxWidth": false}}}%%
 flowchart LR
     idea(["তুমি:<br/>আইডিয়া"]) --> pm["PM:<br/>রিসার্চ"]
     pm --> design["ডিজাইনার:<br/>ডিজাইন"]
     design --> ok(["তুমি:<br/>ওকে"])
     ok --> team["টিম: বানায়,<br/>রিভিউ, টেস্ট"]
     team --> done(["তুমি পাও: অ্যাপ,<br/>স্টোর ফাইল, রিপোর্ট"])
+    done ~~~ space[" "]
+    %% "space" keeps the last box clear of GitHub's zoom buttons
 
     classDef you fill:#fff4c2,stroke:#b7791f,color:#1a202c
     classDef team fill:#e3efff,stroke:#2b6cb0,color:#1a202c
     class idea,ok,done you
     class pm,design,team team
+    classDef ghost fill:none,stroke:none
+    class space ghost
 ```
 
 ---
