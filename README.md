@@ -15,7 +15,7 @@ for you to do.
 
 ## How it works
 
-Yellow boxes are your steps; blue boxes are done by the agents.
+Yellow boxes are where you come in; blue boxes are done by the agents.
 
 ```mermaid
 flowchart LR
@@ -23,7 +23,7 @@ flowchart LR
     pm --> design["Designer:<br/>design"]
     design --> ok(["You:<br/>approve"])
     ok --> team["Team: build,<br/>review, test"]
-    team --> done(["You: app,<br/>store files, report"])
+    team --> done(["You get: app,<br/>store files, report"])
     done ~~~ space[" "]
     %% "space" keeps the last box clear of GitHub's zoom buttons
 
