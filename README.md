@@ -19,11 +19,11 @@ Yellow is you, blue is the agents.
 
 ```mermaid
 flowchart LR
-    idea(["You<br/>describe the app"]) --> pm["Product manager<br/>researches"]
-    pm --> design["Designer<br/>designs"]
-    design --> ok(["You<br/>approve"])
-    ok --> team["Team builds, reviews,<br/>tests, packages"]
-    team --> done(["You get the app,<br/>store files, report"])
+    idea(["You:<br/>idea"]) --> pm["PM:<br/>research"]
+    pm --> design["Designer:<br/>design"]
+    design --> ok(["You:<br/>approve"])
+    ok --> team["Team: build,<br/>review, test"]
+    team --> done(["You: app,<br/>store files, report"])
 
     classDef you fill:#fff4c2,stroke:#b7791f,color:#1a202c
     classDef team fill:#e3efff,stroke:#2b6cb0,color:#1a202c

@@ -12,11 +12,11 @@ Product Factory দিয়ে এক-দুই লাইনের আইডি
 
 ```mermaid
 flowchart LR
-    idea(["তুমি<br/>আইডিয়া দাও"]) --> pm["প্রোডাক্ট ম্যানেজার<br/>রিসার্চ করে"]
-    pm --> design["ডিজাইনার<br/>ডিজাইন করে"]
-    design --> ok(["তুমি<br/>ওকে দাও"])
-    ok --> team["টিম বানায়, রিভিউ,<br/>টেস্ট আর প্যাকেজ করে"]
-    team --> done(["তুমি পাও অ্যাপ,<br/>স্টোরের ফাইল, রিপোর্ট"])
+    idea(["তুমি:<br/>আইডিয়া"]) --> pm["PM:<br/>রিসার্চ"]
+    pm --> design["ডিজাইনার:<br/>ডিজাইন"]
+    design --> ok(["তুমি:<br/>ওকে"])
+    ok --> team["টিম: বানায়,<br/>রিভিউ, টেস্ট"]
+    team --> done(["তুমি পাও: অ্যাপ,<br/>স্টোর ফাইল, রিপোর্ট"])
 
     classDef you fill:#fff4c2,stroke:#b7791f,color:#1a202c
     classDef team fill:#e3efff,stroke:#2b6cb0,color:#1a202c
