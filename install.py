@@ -174,6 +174,10 @@ def main() -> None:
         install_agents(tool, p["agents"], backup_dir)
 
     if not args.uninstall:
+        if not any((tool_paths(t)["skill"].parent / "idea-lab" / "SKILL.md").exists() for t in tools):
+            print("\nRecommended: install Idea Lab too — Product Factory uses it for research")
+            print("  (competitors, users, trends, a vote by several models):")
+            print("  git clone https://github.com/abid-hasan/idea-lab.git && cd idea-lab && ./install.sh")
         print("\nDone. Start a new session and run:")
         if "claude" in tools:
             print("  Claude Code: /product-factory <your idea>")

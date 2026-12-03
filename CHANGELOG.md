@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.2.0 — 2026-12-03
+
+- **Research by Idea Lab.** The research step now runs the separate Idea Lab skill in embedded
+  mode: competitors and pricing, user reviews, market and social trends, and a vote on the feature
+  list by several models. Research the user already has is reviewed and gap-filled instead of
+  redone, and the user gives feedback before the PRD. Output moves to `docs/product/research/`.
+  Without Idea Lab, the PM does a simpler research pass as before.
+- **Subscription by default.** Intake suggests a free tier plus Premium through in-app purchase
+  (monthly, yearly, lifetime) instead of donations. The PM splits free and Premium features and
+  proposes prices from competitors; the paywall and restore are P0.
+- The architect puts purchases behind one layer with a QA test mode (StoreKit configuration on the
+  iOS simulator and macOS, a debug fake store elsewhere); QA checks buy, restore and cancel in test
+  mode only; release prep writes the product list and the store setup steps. The run never makes a
+  real purchase or creates store products.
+
 ## 3.1.1 — 2026-12-02
 
 - The app's name, launcher icon and splash are set in the skeleton instead of at release prep, so

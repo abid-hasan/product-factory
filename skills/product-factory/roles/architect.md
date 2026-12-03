@@ -17,6 +17,12 @@ Read IDEA.md and PRD.md, and the platforms file named in your brief.
   hosted service that needs an account before the build can run. If the product truly needs one
   (payments, push, OAuth), plan a local emulator or a stub and list the account the user must create
   later.
+- In-app purchases (subscription): one purchases layer behind an interface — the store plugin in
+  release builds, and for QA a test mode: a StoreKit configuration file for iOS and macOS (local
+  purchases on the simulator, no account needed) and a debug-only fake store on Android and other
+  platforms (Play Billing only works for apps uploaded to a testing track). Product ids follow
+  `<package id>.premium.monthly` / `.yearly` / `.lifetime`; entitlement is checked locally and
+  restored on launch.
 - Folder layout for the repo, and how components talk (REST or similar, base URL per environment).
 - Every command, per component: create, install, lint/analyze, type check, debug build, run for QA
   (dev server or app launch, with URL/port or artifact path and app id), release build. These are

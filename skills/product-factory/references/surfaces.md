@@ -86,6 +86,13 @@ which computer finishes it.
   missing auth is rejected, invalid input gets a clear 4xx, another user's data is not returned.
 - Never point QA at a hosted or production server.
 
+## In-app purchases (any UI platform)
+- Never make a real purchase. Use only the test modes the architect set up: the StoreKit
+  configuration on the iOS simulator and macOS, the debug fake store elsewhere.
+- Check: the paywall shows the three plans with prices, buying in test mode unlocks Premium,
+  restoring works after a reinstall or data clear, and a cancelled or failed purchase leaves the
+  app usable with a clear message.
+
 ## cli — interactive, via the shell
 - Install or run it the way STACK.md says (for example inside the project's virtualenv or with the
   package manager's run command). Put sample input files in `${TMPDIR:-/tmp}/pf-qa/<repo-name>/`.

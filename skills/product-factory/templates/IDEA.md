@@ -11,7 +11,8 @@
 - Target users:
 - Must have:
 - Must NOT have:
-- Monetisation: none / ads / paid / subscription / donations
+- Monetisation: subscription (free tier + Premium: monthly / yearly / lifetime) | paid | ads | free
+  - Premium includes: <filled by the PM>
 
 ## Technical
 - Platforms: <confirmed by the user, from android, ios, macos, windows, linux, web, api, cli>

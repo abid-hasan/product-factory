@@ -52,6 +52,14 @@ sample data (no lorem ipsum). Play: phone 1080×1920 or larger. App Store: 6.9" 
 from the largest iPhone simulator. Mac: 2880×1800 or 1440×900 window capture. Web: 1440×900 and
 390×844 for the social preview and README. 4–6 per store.
 
+## In-app purchases
+- Write the store setup into RELEASE.md: product ids, type (auto-renewing subscription for monthly
+  and yearly in one subscription group, non-consumable for lifetime), suggested prices, trial,
+  display names and descriptions in every IDEA language, and the paywall screenshot for review.
+- List what the user must do first: the paid-apps agreement, tax and bank details (App Store
+  Connect, Play Console), creating the products, and on Play uploading a build to a testing track
+  before purchases work. Never create these yourself.
+
 ## Policy and forms
 - `release/privacy-policy.md`: plain language, matches what the product really does (data stored
   where, accounts, no tracking unless it has it). Needs a public URL — say so in RELEASE.md.

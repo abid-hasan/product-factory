@@ -4,7 +4,7 @@
     "pf-pm": {
       "role": "pm.md",
       "kind": "brain",
-      "description": "Product manager (brain) for the product-factory skill. Researches competitors and writes RESEARCH.md and the PRD for a new app idea. Use only when the product-factory orchestrator briefs it.",
+      "description": "Product manager (brain) for the product-factory skill. Writes the PRD from the Idea Lab research (and does the research itself only when Idea Lab is not installed). Use only when the product-factory orchestrator briefs it.",
       "claude": { "model": "opus", "effort": "high" },
       "codex": { "model": "gpt-6.2-astra", "effort": "high" }
     },

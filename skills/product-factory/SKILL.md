@@ -3,7 +3,7 @@ name: product-factory
 description: Turn a short product idea into a researched, designed, built and release-ready product with a team of role subagents (PM, designer, architect, coder, reviewer, QA, release). Works for any platform and stack — mobile, desktop, web, API or CLI; the agents propose platforms and stack, the user decides at one short checkpoint, then the build runs unattended. Claude Code and Codex. Use for /product-factory or $product-factory, "build me a new app from this idea", "turn this idea into a finished product", "R&D করে একটা অ্যাপ বানিয়ে রাখো", or a rough product idea the user wants built end to end. Not for adding features to an existing project.
 argument-hint: "<short idea> | build | resume"
 metadata:
-  version: 3.1.1
+  version: 3.2.0
 ---
 
 # Product Factory
@@ -26,7 +26,7 @@ because the thinking was already done for them.
 | Role | Agent | Type | Claude Code | Codex | Does | Never does |
 |---|---|---|---|---|---|---|
 | Orchestrator | this session | Brain | Opus · High | gpt-6.2-astra · High | runs phases, briefs agents, runs gates, keeps STATE.md, commits and pushes, writes the report | writes product code |
-| Product manager | `pf-pm` | Brain | Opus · High | astra · High | competitor research, feature matrix, PRD, priorities | design or code |
+| Product manager | `pf-pm` | Brain | Opus · High | astra · High | PRD and priorities from the research (does the research itself only without Idea Lab) | design or code |
 | Designer | `pf-designer` | Brain | Opus · Medium | astra · Medium | design mode: tokens, screen specs, icon · design-QA mode | code |
 | Architect | `pf-architect` | Brain | Opus · Medium | astra · Medium | stack mode: STACK.md · skeleton mode: project, theme, rules, TASKS.md | feature code |
 | Reviewer | `pf-reviewer` | Brain | Opus · Medium | astra · Medium | checks each diff against task, PRD and DESIGN | edits files |
@@ -67,7 +67,7 @@ create, install, gates (lint, type check, build), run for QA, release builds.
 
 | Half | User | Phases |
 |---|---|---|
-| 1. Discovery (~30–45 min) | present | Intake → Research → PRD → Design + Stack → **Checkpoint** |
+| 1. Discovery (~45–75 min) | present | Intake → Research (Idea Lab) → PRD → Design + Stack → **Checkpoint** |
 | 2. Build | free to do other work or leave | Skeleton + repo → Build loop → Design QA → Release prep → Report |
 
 The checkpoint exists because a wrong product direction or a wrong stack wastes the whole build;
@@ -96,6 +96,8 @@ meeting, or gone home.
 - Devices: Android emulator, iOS Simulator and this computer only. Never install on a physical
   phone, even if one is connected: every command that installs or runs on a device names the
   emulator or simulator explicitly.
+- Never make a real purchase, and never create store products, prices or payment accounts — QA
+  uses the store's local or sandbox test mode only.
 - Never upload to a store, never deploy to a server or hosting service, never create signing keys,
   certificates, store, cloud or hosting accounts, never put secrets in the repo (only
   `.env.example`). Those stay with the user.
@@ -133,7 +135,13 @@ marked; otherwise send one short numbered list.
 - where data lives (on the device only, or on a server with accounts — a server adds an `api`
   component the team builds)
 - languages (say that each language beyond the first two adds build and QA time)
-- must-haves, must-not-haves, monetisation (none / ads / paid / subscription / donations)
+- must-haves, must-not-haves
+- monetisation: suggest a subscription by default — a free tier plus Premium through in-app
+  purchase, with monthly, yearly and lifetime plans — unless the product clearly needs something
+  else (a paid API, ads, free). Donations rarely pay for this kind of product; offer them only if
+  the user asks
+- research they already have, optional: a file, a folder, pasted notes or an earlier Idea Lab run —
+  any size; none means the research is done here
 - stack wishes, optional: any framework or language they want or refuse; none means the architect
   proposes one
 - Android upload keystore path, only if android is in (otherwise the release AAB is left unsigned)
@@ -156,11 +164,27 @@ reports none pending), Xcode licence and CocoaPods for ios/macos with Flutter or
 `gh` account is signed in, git has no identity, a target is missing or a licence is pending, tell
 the user now while they are here — accepting a licence is theirs to do.
 
-### 2. Research → `pf-pm`
-Brief with IDEA.md. It writes `docs/product/RESEARCH.md`.
+### 2. Research → Idea Lab
+Research comes from the Idea Lab skill, so it gets competitor and pricing research, user reviews,
+market and social trends, and a vote on the feature list by several models. Find it:
+`~/.claude/skills/idea-lab/SKILL.md` (Claude Code) or `~/.agents/skills/idea-lab/SKILL.md` (Codex),
+with its `il-scout` and `il-analyst` agents.
+
+- **Idea Lab installed** — read its SKILL.md and run it in **embedded mode** with the output folder
+  `docs/product/research/` and the user's language. Pass what intake already learned (BRIEF.md
+  from IDEA.md) so it asks the user nothing.
+  - No research from the user → Idea Lab's new research.
+  - Research from the user → Idea Lab's review mode on it. Then show the user, in a few lines, what
+    their research covers, the gaps that were filled, the top features and the panel's main
+    disagreement, and ask for their feedback. Apply it (re-brief the analyst if needed) before the
+    PRD.
+- **Idea Lab not installed** — brief `pf-pm` with IDEA.md (and the user's research, if any) to write
+  `docs/product/research/REPORT.md` with competitors, user complaints and a feature list, and tell
+  the user once that installing Idea Lab adds trend research and the model panel.
 
 ### 3. PRD → `pf-pm`
-Continue the same agent (it keeps its research context) to write `docs/product/PRD.md` from
+Brief `pf-pm` with IDEA.md, `research/REPORT.md` and `research/FEATURES.md` (ranked, with the
+panel's votes) to write `docs/product/PRD.md` from
 `templates/PRD.md`: P0 (must ship in this run), P1 (if time), P2 (later), stories with acceptance
 criteria, non-goals. P0 must fit one run: about 12 tasks per component, fewer with a short time
 budget. "As good as the best apps" means as good at the core job, not as many features.
@@ -232,20 +256,23 @@ ready beats a bigger one with nothing to ship. With no time budget, build every 
 
 Each agent starts without this conversation. Every brief names:
 
-- the files to read (always `docs/product/IDEA.md`, `PRD.md`, `DESIGN.md`, `STACK.md` once they
+- the files to read (always `docs/product/IDEA.md`, `research/REPORT.md`, `PRD.md`, `DESIGN.md`, `STACK.md` once they
   exist), the one job, the component it works in, where to write the result, what "done" means
 - the user's language, for any summary the agent writes
 - absolute paths for templates and references in this skill's folder — agents cannot resolve "the
   skill folder" themselves: `references/surfaces.md` for every QA and release brief
 
-Pass findings on as facts, never "see above". Give reviewers and QA the task and the diff or the
+If an agent says it may not write a file (Claude Code stops subagents from writing report-like
+files), have it return the content and save it yourself. Pass findings on as facts, never "see
+above". Give reviewers and QA the task and the diff or the
 running product, never the coder's own summary — they are there to check independently.
 
 ## Files this skill creates in the project
 
 ```
 docs/product/
-  IDEA.md  RESEARCH.md  PRD.md  DESIGN.md  STACK.md  ARCHITECTURE.md  TASKS.md
+  research/          Idea Lab output: REPORT.md, FEATURES.md, notes/, panel/
+  IDEA.md  PRD.md  DESIGN.md  STACK.md  ARCHITECTURE.md  TASKS.md
   LOCAL.md           this computer's paths and devices — not committed
   DECISIONS.md  STATE.md  POLISH.md  REPORT.md  assets/icon.svg
   design/mockups/    one HTML + PNG per key screen, approved at the checkpoint

@@ -9,7 +9,7 @@
 
 ## Problem and users
 ## Positioning
-What we copy as table stakes, where we win (from RESEARCH.md, with sources).
+What we copy as table stakes, where we win (from research/REPORT.md and FEATURES.md, with sources).
 
 ## Features
 | ID | Feature | Priority | Why (research link) |

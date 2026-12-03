@@ -55,6 +55,15 @@ You approve before anything is built: a wrong direction or a wrong stack would w
 build, and ten minutes on the plan, design and stack is the cheapest place to catch it. After that
 you are not needed.
 
+## Research with Idea Lab
+
+The research step is done by [Idea Lab](https://github.com/abid-hasan/idea-lab), a separate skill
+you install next to this one. It researches competitors and prices, user reviews and market and
+social trends, then has several models (Claude, GPT, Gemini — whatever is installed) vote on the
+feature list. Start with only an idea and it runs the full research; start with research you
+already have and it reviews it, fills the gaps, and you give feedback before the PRD is written.
+Without Idea Lab, the product manager does a simpler research pass.
+
 ## Platforms and stacks
 
 Nothing is tied to one framework. At the start the agents read your idea, suggest the platforms,
@@ -112,7 +121,8 @@ independently. Only the orchestrator talks to you and to the agents.
 ├── AGENTS.md / CLAUDE.md       project rules, so either tool can keep working on it
 ├── docs/product/
 │   ├── REPORT.md               start here: what to do, what got built, what is blocked
-│   ├── RESEARCH.md  PRD.md  DESIGN.md  STACK.md  ARCHITECTURE.md  POLISH.md
+│   ├── research/               Idea Lab: REPORT.md, FEATURES.md, notes, panel votes
+│   ├── PRD.md  DESIGN.md  STACK.md  ARCHITECTURE.md  POLISH.md
 │   ├── design/mockups/         the key screens as HTML + PNG, approved at the checkpoint
 │   ├── TASKS.md  DECISIONS.md  STATE.md
 │   └── qa/<task>/              screenshots and API request logs from every test
@@ -131,6 +141,7 @@ independently. Only the orchestrator talks to you and to the agents.
 | Claude Code and/or Codex, with the models above | runs the skill and the agents |
 | Codex only: multi-agent enabled (`/experimental`) | lets the orchestrator spawn agents |
 | `gh` CLI signed in | creates the private repo under your account |
+| [Idea Lab](https://github.com/abid-hasan/idea-lab), recommended | the research step, with trends and a multi-model vote |
 | The toolchain of the chosen stack (Flutter, Node, Python, …) | listed in `STACK.md`; anything missing is named at the checkpoint |
 | Android SDK with at least one emulator (AVD) | Android QA, when Android is a platform |
 | Google Chrome or Chromium | renders the design mockups; with Node, web QA |
@@ -159,9 +170,9 @@ why the run needs Bypass permissions (Claude Code) or Full Access (Codex).
 
 ## What a run looks like
 
-Discovery takes about 30–45 minutes with you. The build then takes roughly 20–30 minutes per task,
-so a focused single app (about 12 tasks) is a few hours and a large product a long day. The
-checkpoint shows the expected task count, so you can cut scope before anything is built. Every
+Discovery takes about 45–75 minutes with you, most of it Idea Lab's research. The build then
+takes roughly 20–30 minutes per task, so a focused single app (about 12 tasks) is a few hours and a
+large product a long day. The checkpoint shows the expected task count, so you can cut scope before anything is built. Every
 task is committed and pushed as it finishes, and an interrupted run continues with `resume`.
 
 ## Install
@@ -218,6 +229,7 @@ it has passed, the team stops starting features and finishes release prep and th
 - Works only in an empty folder; never touches an existing project.
 - Never uploads to a store or deploys to a server, never creates signing keys, certificates, store
   or hosting accounts, never writes secrets into the repo (only `.env.example`).
+- Never makes a real purchase: subscriptions are tested in the store's local test mode only.
 - Never installs on a physical phone and never tests against a live server — emulator, simulator,
   browser and local servers only.
 - No test files: the app is tested by the QA agent on emulators and by you.

@@ -37,6 +37,16 @@ Keep only the sections for platforms and components in this product.
 - You: create the server or hosting account and database → set env vars (secrets you generate) →
   deploy → run migrations → set the web/app base URL and CORS origins
 
+## In-app purchases (subscription)
+| Product id | Type | Price | Trial |
+|---|---|---|---|
+| <package>.premium.monthly | auto-renewing | | |
+| <package>.premium.yearly | auto-renewing | | |
+| <package>.premium.lifetime | non-consumable | | |
+- You: sign the paid-apps agreement and add tax and bank details → create the products in App Store
+  Connect and Play Console with these ids → upload a build to a Play testing track → test with a
+  sandbox / license-tester account → submit the products with the app
+
 ## Hosted services
 - You: create <service> account → put keys in env → replace the stub (where: <file>)
 
