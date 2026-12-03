@@ -70,14 +70,16 @@ three-blocked-in-a-row stop.
    fix because it needs the user (licence, toolchain) blocks the task with that reason. The debug
    build is the one QA installs; QA does not build again.
 4. **Reviewer and QA in parallel** (`Stage: review+qa`):
-   - Reviewer (`pf-reviewer`, or `pf-reviewer-deep` for L). Brief: the task block, the paths to
+   - Reviewer (`pf-reviewer`, or `pf-reviewer-deep` for L), who runs lint and type check only,
+     never a build. Brief: the task block, the paths to
      PRD, DESIGN and STACK, and how to see the change: `git diff HEAD -- . ':(exclude)docs/product'` and
      `git ls-files -o --exclude-standard -- . ':(exclude)docs/product'` for new files. Not the
      coder's summary.
    - `pf-qa`. Brief: task id, QA steps, the platform from the task block, the debug build's path,
      and the absolute path of `references/surfaces.md`. One platform per task: the interactive one
-     (android, web, api or cli) unless the task is specific to another platform. Other platforms
-     are covered by the regression pass.
+     (android, web, api or cli) unless the task is specific to another platform. QA checks only
+     that task's acceptance steps, in the default language and light mode; other languages, RTL,
+     dark mode and the other platforms are covered by the regression pass.
 5. Verdicts:
    - reviewer PASS (no must-fix) and QA PASS → commit `feat(<area>): <task-id> <task title>`, push,
      and set `Stage: committed`.
@@ -94,7 +96,8 @@ three-blocked-in-a-row stop.
 
 **Regression pass** after every 5 done tasks (`Tasks since regression` in STATE.md): first make a
 debug build for every platform this computer can build (STACK.md has one per platform), then one
-`pf-qa` over the main flows on every interactive platform, plus a launch smoke test on each other
+`pf-qa` over the main flows on every interactive platform — in the default language, one more
+language (an RTL one if the app has it) and dark mode — plus a launch smoke test on each other
 platform. Each failure becomes an S fix task right after the current position in
 TASKS.md and goes through the loop once.
 

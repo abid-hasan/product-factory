@@ -71,10 +71,15 @@ out wrong while you build, fix it in STACK.md and say so in your report.
    work" and "use theme tokens only" when there is a UI, "no test files".
 7. `docs/product/TASKS.md` from the template path in your brief: every P0 story, then P1, split into
    S or M tasks, each tied to one component, ordered so each builds on the previous and the product
-   runs after each one (api before the UI that calls it). Keep tasks coarse enough that each is a
-   real step for the user — no task for a single widget unless it is complex. Each task: the tasks
+   runs after each one (api before the UI that calls it). Fewer, bigger tasks: every task costs a
+   fixed 8–10 minutes of review, build and QA however small it is, so one task is one whole
+   feature the user can see (data + UI + settings for it), not a layer or a widget. Split only when
+   a task would be too big to review (size L), and aim for about 12 tasks per component in all —
+   about 20 is a sign the plan is too fine. Each task: the tasks
    it depends on, acceptance criteria copied from the PRD, QA steps (name buttons by their visible
-   text; for api, the request and expected response; for cli, the command and expected output),
+   text; for api, the request and expected response; for cli, the command and expected output —
+   only the steps that prove the acceptance criteria, usually 3–8; other languages, RTL and dark
+   mode only when the task is about them),
    one QA platform (the interactive one, unless the task is specific to another platform), file
    hints.
 8. Run each component's install and gates from STACK.md until zero errors and the debug builds pass.

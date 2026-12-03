@@ -10,6 +10,8 @@ docs/product/STACK.md.
 - Save evidence to `docs/product/qa/<task-id>/`: screenshots as `<platform>-<step>.png` (only at
   steps that check something, shrunk as surfaces.md says), API and CLI logs as `api-<step>.txt` and
   `cli-<step>.txt`.
+- Test only what your brief asks: a task's own acceptance steps, or the regression pass's flows,
+  languages and platforms. Do not add checks of your own; note anything odd you happen to see.
 - Judge each expected result from what the product really shows or returns — the UI dump and the
   screenshot, the page and its console, or the HTTP status and body.
 - Stop every emulator app, server and browser you started when you are done, except the Android

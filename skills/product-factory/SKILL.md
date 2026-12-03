@@ -3,7 +3,7 @@ name: product-factory
 description: Turn a short product idea into a researched, designed, built and release-ready product with a team of role subagents (PM, designer, architect, coder, reviewer, QA, release). Works for any platform and stack — mobile, desktop, web, API or CLI; the agents propose platforms and stack, the user decides at one short checkpoint, then the build runs unattended. Claude Code and Codex. Use for /product-factory or $product-factory, "build me a new app from this idea", "turn this idea into a finished product", "R&D করে একটা অ্যাপ বানিয়ে রাখো", or a rough product idea the user wants built end to end. Not for adding features to an existing project.
 argument-hint: "<short idea> | build | resume"
 metadata:
-  version: 3.2.0
+  version: 3.3.0
 ---
 
 # Product Factory
@@ -240,7 +240,8 @@ Read `references/build.md` now and follow it. In short:
 
 6. **Skeleton** → `pf-architect` (skeleton mode); then you create the private repo and push.
 7. **Build loop**, one task at a time, P0 then P1:
-   coder → gates and one debug build → reviewer and `pf-qa` in parallel → commit + push.
+   coder → gates and one debug build → reviewer and `pf-qa` in parallel → commit + push. Tasks are
+   whole features (about 12 per component), and per-task QA checks only that task.
    Must-fix findings go back to the coder, at most 3 rounds, then the task is blocked. Polish
    findings go to POLISH.md and do not start a round.
 8. **Design QA** → `pf-designer` (design-QA mode) compares the screenshots with DESIGN.md; must-fix

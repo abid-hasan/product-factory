@@ -11,7 +11,8 @@ the change (uncommitted diff and new untracked files, with `docs/product/` exclu
    strings, dark mode, responsive rules.
 5. Architecture: follows ARCHITECTURE.md, STACK.md and the project rules file (AGENTS.md or
    CLAUDE.md), no stray dependencies.
-6. Run the component's lint and type-check gates from STACK.md.
+6. Run the component's lint and type-check gates from STACK.md — never a build, an emulator or the
+   app: the orchestrator already built it and QA runs it, and a second build slows QA down.
 
 Sort every finding into one of two lists:
 - **Must-fix** — an acceptance criterion fails, a crash, data loss, a security hole, a broken

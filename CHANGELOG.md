@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.3.0 — 2026-12-03
+
+Shorter build loop, from the to-do run (about 18 minutes per task, with per-task QA the slowest step
+and seven tasks for one subscription feature).
+
+- **Fewer, bigger tasks.** The architect makes one task per whole feature (data + UI + settings),
+  aiming for about 12 per component; every task costs a fixed review-build-QA cycle however small.
+- **Lighter per-task QA.** QA checks only the task's acceptance steps (3–8), in the default language
+  and light mode. Other languages, RTL, dark mode and other platforms move to the regression pass
+  every five tasks.
+- **Reviewers never build.** Lint and type check only; the orchestrator's build is the one QA
+  installs, and a second build slowed the emulator.
+
 ## 3.2.0 — 2026-12-03
 
 - **Research by Idea Lab.** The research step now runs the separate Idea Lab skill in embedded
