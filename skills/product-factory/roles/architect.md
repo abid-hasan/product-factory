@@ -65,7 +65,8 @@ out wrong while you build, fix it in STACK.md and say so in your report.
 5. Strict lint and type-check config for each component, and a `.gitignore` that covers build
    output, dependencies, virtualenvs, `.env`, local databases (`*.sqlite3`, `*.db`), uploaded media,
    signing files (`key.properties`, `*.jks`, `*.keystore`), `docs/product/qa/`,
-   `docs/product/LOCAL.md` and `release/builds/`.
+   `docs/product/LOCAL.md`, `docs/product/.briefs/`, `docs/product/.workers.json` and
+   `release/builds/`.
 6. Project rules in both `AGENTS.md` and `CLAUDE.md` (same content, so either tool follows them):
    components and stacks, folder rules, the gate commands, "read docs/product/DESIGN.md before UI
    work" and "use theme tokens only" when there is a UI, "no test files".

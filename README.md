@@ -2,7 +2,8 @@
 
 **From a short idea to a researched, designed, built and release-ready product — any platform, any stack — while you do something else.**
 
-Product Factory is an agent skill for **Claude Code** and **Codex**, plus a team of nine role agents.
+Product Factory is an agent skill for **Claude Code**, **Codex** and **Antigravity**, plus a team of
+nine role agents that can run on Claude, GPT and Gemini models at the same time.
 You describe a product in a line or two. The agents suggest where it should run (phone, desktop,
 web, a backend or the command line) and which stack to build it in — a single Flutter app, or a React front end with a
 Django back end, or whatever fits. A product manager researches the market, a designer defines the
@@ -18,7 +19,8 @@ report that says exactly what is left for you to do.
 git clone https://github.com/abid-hasan/product-factory.git && cd product-factory && ./install.sh
 ```
 
-Then open Claude Code (Opus) or Codex (gpt-6.2-astra) in a new, empty folder and type your idea:
+Then open Claude Code (Fable), Codex (gpt-6.2-astra) or Antigravity (Gemini 4 Neon XHigh) in a new,
+empty folder and type your idea:
 
 ```
 /product-factory A habit tracker for students.        # in Codex: $product-factory …
@@ -87,28 +89,41 @@ Everything runs on your computer during the build: backends use a local database
 (payments, push, sign-in) run through a local emulator or a stub that the checklist tells you to
 replace.
 
-## The team: brains and workers
+## Models: a cross-company plan you confirm
 
-Brains decide and judge, so they run on each tool's strongest model. Workers carry out a clear
-brief, so they run on the everyday coding model. The orchestrator picks the coder and reviewer by
-task size.
+At the start, Product Factory checks which models this computer can run — the tools installed
+(`claude`, `codex`, `agy`) and what your accounts include — and drafts a model plan:
 
-| Role | Agent | Type | Claude Code | Codex |
-|---|---|---|---|---|
-| Orchestrator | your session | Brain | Opus · High | gpt-6.2-astra · High |
-| Product manager | `pf-pm` | Brain | Opus · High | gpt-6.2-astra · High |
-| Designer | `pf-designer` | Brain | Opus · Medium | gpt-6.2-astra · Medium |
-| Architect | `pf-architect` | Brain | Opus · Medium | gpt-6.2-astra · Medium |
-| Reviewer | `pf-reviewer` | Brain | Opus · Medium | gpt-6.2-astra · Medium |
-| Reviewer, large tasks | `pf-reviewer-deep` | Brain | Opus · High | gpt-6.2-astra · High |
-| Coder | `pf-coder` | Worker | Sonnet · Medium | gpt-6.2-sol · Medium |
-| Coder, small tasks | `pf-coder-light` | Worker | Sonnet · Low | gpt-6.2-sol · Low |
-| QA tester | `pf-qa` | Worker | Sonnet · Medium | gpt-6.2-sol · Medium |
-| Release | `pf-release` | Worker | Sonnet · Low | gpt-6.2-sol · Low |
+- **Orchestrator:** the strongest model of the tool you started in — Claude Fable 5.2 in Claude
+  Code, GPT-6.2 Astra in Codex, Gemini 4 Neon (XHigh) in Antigravity.
+- **Every other role:** the best available model for that job from any company, using public
+  benchmarks (intelligence index for planning and review, agentic coding for coders, tool use for
+  QA, price for routine work). Near-equal models go to another company than the orchestrator, so
+  the work is spread over your subscriptions.
+- **Two rules:** reviewers never share a company with the coder (a different model catches different
+  mistakes), and not every role comes from one company.
 
-The Codex models were chosen from public benchmarks as the closest match to Opus and Sonnet; the
-reasoning, dated, is in [docs/MODELS.md](docs/MODELS.md). Change any model in `roles/team.json` and
-re-run the installer.
+You see the table — role, model, company, why — and confirm it or change any role. It is saved in
+the project (`docs/product/MODELS.md`) and, if you like, remembered for next time.
+
+Example, Claude Code with Claude, Codex and a Gemini plan installed:
+
+| Role | Model | Company |
+|---|---|---|
+| Orchestrator | Claude Fable 5.2 | Anthropic |
+| Product manager, designer, architect | Gemini 4 Neon (XHigh) | Google |
+| Coder | Gemini 4 Neon (High) | Google |
+| Coder, small tasks | GPT-6.2 Sol | OpenAI |
+| Reviewer, deep reviewer | GPT-6.2 Astra | OpenAI |
+| QA tester | Gemini 4 Neon (Medium) | Google |
+| Release | GPT-6.1 Terra | OpenAI |
+
+Roles on the session's own company run as normal subagents. Roles on another company's model run
+through `tools/worker.py`, which starts that company's command-line tool in the project folder with
+the role's instructions, and continues the same conversation for fix rounds instead of starting
+over. If a model's quota runs out, that role falls back to the session's own models and the report
+says so. The benchmark numbers live in `skills/product-factory/tools/catalog.json`; the reasoning
+behind them is in [docs/MODELS.md](docs/MODELS.md).
 
 Reviewers and QA never see the coder's own summary — they check the diff and the running app
 independently. Only the orchestrator talks to you and to the agents.
@@ -138,7 +153,7 @@ independently. Only the orchestrator talks to you and to the agents.
 
 | Need | Why |
 |---|---|
-| Claude Code and/or Codex, with the models above | runs the skill and the agents |
+| Claude Code, Codex and/or Antigravity (`agy`), signed in | runs the skill; every tool you have adds models to the plan |
 | Codex only: multi-agent enabled (`/experimental`) | lets the orchestrator spawn agents |
 | `gh` CLI signed in | creates the private repo under your account |
 | [Idea Lab](https://github.com/abid-hasan/idea-lab), recommended | the research step, with trends and a multi-model vote |
@@ -180,7 +195,7 @@ task is committed and pushed as it finishes, and an interrupted run continues wi
 ```bash
 git clone https://github.com/abid-hasan/product-factory.git
 cd product-factory
-./install.sh            # installs for every tool it finds (Claude Code, Codex)
+./install.sh            # installs for every tool it finds (Claude Code, Codex, Antigravity)
 ```
 
 On Windows, run `py install.py` instead of `./install.sh` (the skill is copied; `--link` needs
@@ -189,15 +204,15 @@ Developer Mode).
 | Option | Effect |
 |---|---|
 | `--link` | symlink the skill instead of copying it, so `git pull` updates it |
-| `--claude` / `--codex` | install for one tool only |
+| `--claude` / `--codex` / `--agy` | install for one tool only |
 | `--uninstall` | remove the skill and agents |
 
 What goes where:
 
-| | Claude Code | Codex |
-|---|---|---|
-| Skill | `~/.claude/skills/product-factory/` | `~/.agents/skills/product-factory/` |
-| Agents | `~/.claude/agents/pf-*.md` | `~/.codex/agents/pf-*.toml` |
+| | Claude Code | Codex | Antigravity |
+|---|---|---|---|
+| Skill | `~/.claude/skills/product-factory/` | `~/.agents/skills/product-factory/` | `~/.gemini/skills/product-factory/` |
+| Agents | `~/.claude/agents/pf-*.md` | `~/.codex/agents/pf-*.toml` | none — roles run through `worker.py` |
 
 The agents are generated from one source — `skills/product-factory/roles/team.json` (names, models)
 and one `.md` per role (instructions) — so both tools always get identical instructions. After
@@ -206,19 +221,21 @@ did not create are moved to `product-factory-backups/` next to the agents folder
 
 ## Usage
 
-| | Claude Code | Codex |
-|---|---|---|
-| Start | `/product-factory A to-do app, as good as the best to-do apps.` | `$product-factory A to-do app, …` |
-| Start, with a stack in mind | `/product-factory A team expense tracker. React front end, Django back end.` | `$product-factory A team expense tracker. …` |
-| Approve at the checkpoint | `build` | `build` |
-| Continue after a stop | `/product-factory resume` | `$product-factory resume` |
-| Session model | Opus, effort High | gpt-6.2-astra, effort high |
+| | Claude Code | Codex | Antigravity |
+|---|---|---|---|
+| Start | `/product-factory A to-do app, as good as the best to-do apps.` | `$product-factory A to-do app, …` | `/product-factory A to-do app, …` |
+| Start, with a stack in mind | `/product-factory A team expense tracker. React front end, Django back end.` | `$product-factory …` | `/product-factory …` |
+| Approve at the checkpoint | `build` | `build` | `build` |
+| Continue after a stop | `/product-factory resume` | `$product-factory resume` | `/product-factory resume` |
+| Session model | Fable, effort High | gpt-6.2-astra, effort high | `agy --model gemini-4-neon-xhigh` |
 
 Before you leave the run alone, at the checkpoint:
 
 - **Claude Code:** permission mode **Bypass permissions**.
 - **Codex:** `/permissions` → **Full Access** (or start Codex with
   `--dangerously-bypass-approvals-and-sandbox` in the project folder).
+- **Antigravity:** restart with `agy --model gemini-4-neon-xhigh --dangerously-skip-permissions` and
+  run `/product-factory resume`.
 - Keep the computer awake and the session open.
 
 An optional time budget ("finish within 6 hours", "by 14:00") can be given at intake; when 80 % of
@@ -260,9 +277,11 @@ skills/product-factory/
 │   ├── runtime-claude.md        how to run in Claude Code
 │   ├── runtime-codex.md         how to run in Codex
 │   ├── build.md                 Half 2 step by step
+│   ├── runtime-agy.md           how to run in Antigravity
 │   ├── surfaces.md              per platform: where it builds, how QA drives it
 │   └── release.md               release, store and deploy prep rules
 ├── roles/                       team.json + one instruction file per role
+├── tools/                       catalog.json, models.py (model plan), worker.py (cross-company roles)
 └── templates/                   IDEA, PRD, DESIGN, STACK, TASKS, STATE, DECISIONS, REPORT, RELEASE
 docs/USAGE.bn.md                 Bangla usage guide
 docs/MODELS.md                   why these models (dated)

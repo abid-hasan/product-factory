@@ -1,13 +1,16 @@
 # Running in Claude Code
 
 ## Session
-- Model **Opus**, effort **High** for this orchestrator session.
+- Recommended session model: **Fable** (the strongest Claude model), effort **High** — the model plan
+  names it. Opus works too.
 - Invocation: `/product-factory <idea>`, `/product-factory build`, `/product-factory resume`.
 
 ## Agents
 The agents are installed in `~/.claude/agents/` with the names in SKILL.md (`pf-pm`, `pf-coder-light`,
-…). Spawn them with the Agent tool, `subagent_type` set to the agent name. Their model and effort
-come from the agent file; do not override them.
+…). Spawn a role the model plan marks **native** with the Agent tool: `subagent_type` set to the
+agent name and `model` set to the plan's model (`fable`, `opus`, `sonnet` or `haiku`); effort
+comes from the agent file. Roles on other companies' models run through `tools/worker.py` with the
+Bash tool in the background (see SKILL.md).
 
 - Continue an agent that already holds useful context (the PM going from research to PRD, a coder
   receiving a fix list) with SendMessage to its id instead of spawning a new one.

@@ -1,5 +1,25 @@
 # Changelog
 
+## 4.0.0 — 2026-12-03
+
+Cross-company models and a third tool.
+
+- **Model plan at intake.** `tools/models.py` finds what this computer can run (installed `claude`,
+  `codex`, `agy` and what the accounts include; cached a week) and drafts a plan from public
+  benchmarks in `tools/catalog.json`: the orchestrator is the strongest model of the session's tool
+  (Fable, Astra or Gemini 4 Neon XHigh); every other role gets the best available model for its job
+  from any company; reviewers never share a company with the coder; near-equal models are spread
+  across companies. The user confirms or changes any role; the plan is saved in
+  `docs/product/MODELS.md` and can be remembered for next time.
+- **`tools/worker.py`** runs a role on another company's command-line tool in the project folder,
+  with the role's instructions, and continues the same conversation for fix rounds. A role whose
+  quota runs out falls back to the session's own models.
+- **Antigravity (agy) support:** `references/runtime-agy.md`, installer target
+  `~/.gemini/skills/product-factory`; every role runs through `worker.py` there, since Antigravity
+  subagents cannot pick a model.
+- Idea Lab's scouts and analyst get their models from the same plan.
+- Recommended Claude Code session model is now Fable.
+
 ## 3.3.0 — 2026-12-03
 
 Shorter build loop, from the to-do run (about 18 minutes per task, with per-task QA the slowest step

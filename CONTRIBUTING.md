@@ -25,3 +25,9 @@ Thanks for helping. Product Factory is a set of instructions, so most changes ar
 
 Open an issue with the tool and model you used, the idea, the phase where it went wrong, and the
 relevant part of `docs/product/STATE.md` and `DECISIONS.md` from the run. Remove anything private.
+
+## Shared files
+
+`tools/catalog.json`, `tools/models.py` and `tools/worker.py` are the same in Product Factory and Idea
+Lab. Change both copies in the same way, and update `catalog.json` when model names or benchmark
+numbers change.

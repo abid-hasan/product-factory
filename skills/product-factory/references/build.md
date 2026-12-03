@@ -27,7 +27,8 @@ Every command (install, gates, run, build) comes from the component's section in
    - strict lint and type-check config for each component
    - `.gitignore` covering build output, dependencies, virtualenvs, `.env`, local databases
      (`*.sqlite3`, `*.db`), uploaded media, signing files (`key.properties`, `*.jks`, `*.keystore`),
-     `docs/product/qa/`, `docs/product/LOCAL.md` and `release/builds/`
+     `docs/product/qa/`, `docs/product/LOCAL.md`, `docs/product/.briefs/`, `docs/product/.workers.json`
+     and `release/builds/`
    - the project's agent rules — both `CLAUDE.md` and `AGENTS.md` with the same content, so either
      tool follows them: the components and their stacks, folder rules, how to run each gate, "read
      docs/product/DESIGN.md and the mockups before any UI work" (when there is a UI), "no test

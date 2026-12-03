@@ -1,9 +1,9 @@
 ---
 name: product-factory
-description: Turn a short product idea into a researched, designed, built and release-ready product with a team of role subagents (PM, designer, architect, coder, reviewer, QA, release). Works for any platform and stack — mobile, desktop, web, API or CLI; the agents propose platforms and stack, the user decides at one short checkpoint, then the build runs unattended. Claude Code and Codex. Use for /product-factory or $product-factory, "build me a new app from this idea", "turn this idea into a finished product", "R&D করে একটা অ্যাপ বানিয়ে রাখো", or a rough product idea the user wants built end to end. Not for adding features to an existing project.
+description: Turn a short product idea into a researched, designed, built and release-ready product with a team of role subagents (PM, designer, architect, coder, reviewer, QA, release). Works for any platform and stack — mobile, desktop, web, API or CLI; the agents propose platforms, stack and a cross-company model plan (Claude, GPT, Gemini), the user decides at one short checkpoint, then the build runs unattended. Claude Code, Codex and Antigravity. Use for /product-factory or $product-factory, "build me a new app from this idea", "turn this idea into a finished product", "R&D করে একটা অ্যাপ বানিয়ে রাখো", or a rough product idea the user wants built end to end. Not for adding features to an existing project.
 argument-hint: "<short idea> | build | resume"
 metadata:
-  version: 3.3.0
+  version: 4.0.0
 ---
 
 # Product Factory
@@ -13,28 +13,33 @@ user. You do not write product code yourself — that keeps your context small e
 run.
 
 **First, read the runtime file for the tool you are running in** (in this skill's folder):
-`references/runtime-claude.md` in Claude Code, `references/runtime-codex.md` in Codex. It says how
-to spawn the agents below, how they are named, and what the user must set before leaving the
-run alone. Everything else in this file is the same for both tools.
+`references/runtime-claude.md` in Claude Code, `references/runtime-codex.md` in Codex,
+`references/runtime-agy.md` in Antigravity (agy). It says how to start agents there and what the
+user must set before leaving the run alone. Everything else in this file is the same for all tools.
 
-## The team: brains and workers
+## The team and its models
 
-Brains decide and judge; they run on the strongest model because a wrong decision or a missed bug
-costs more than the tokens. Workers carry out a clear brief; they run on the everyday coding model
-because the thinking was already done for them.
+Brains decide and judge; workers carry out a clear brief. Each role's model comes from the **model
+plan** agreed at intake (`docs/product/models.json`), not from this file: the orchestrator is the
+strongest model of the tool the session runs in, and every other role gets the best available model
+for its job from any company — Anthropic, OpenAI or Google — so the work is spread over the user's
+subscriptions and a coder's blind spots are checked by a reviewer from another company.
 
-| Role | Agent | Type | Claude Code | Codex | Does | Never does |
-|---|---|---|---|---|---|---|
-| Orchestrator | this session | Brain | Opus · High | gpt-6.2-astra · High | runs phases, briefs agents, runs gates, keeps STATE.md, commits and pushes, writes the report | writes product code |
-| Product manager | `pf-pm` | Brain | Opus · High | astra · High | PRD and priorities from the research (does the research itself only without Idea Lab) | design or code |
-| Designer | `pf-designer` | Brain | Opus · Medium | astra · Medium | design mode: tokens, screen specs, icon · design-QA mode | code |
-| Architect | `pf-architect` | Brain | Opus · Medium | astra · Medium | stack mode: STACK.md · skeleton mode: project, theme, rules, TASKS.md | feature code |
-| Reviewer | `pf-reviewer` | Brain | Opus · Medium | astra · Medium | checks each diff against task, PRD and DESIGN | edits files |
-| Reviewer (deep) | `pf-reviewer-deep` | Brain | Opus · High | astra · High | same, for size L tasks | edits files |
-| Coder | `pf-coder` | Worker | Sonnet · Medium | gpt-6.2-sol · Medium | implements one task | commits, runs the product, scope creep |
-| Coder (light) | `pf-coder-light` | Worker | Sonnet · Low | sol · Low | implements one size S task | commits, runs the product, scope creep |
-| QA tester | `pf-qa` | Worker | Sonnet · Medium | sol · Medium | runs the product, pass/fail per step with evidence | edits product code |
-| Release | `pf-release` | Worker | Sonnet · Low | sol · Low | icons, builds, listings, deploy files, RELEASE.md | uploads, deploys, signing keys |
+| Role | Plan key | Agent | Type | Does | Never does |
+|---|---|---|---|---|---|
+| Orchestrator | — | this session | Brain | runs phases, briefs agents, runs gates, keeps STATE.md, commits and pushes, writes the report | writes product code |
+| Product manager | `pm` | `pf-pm` | Brain | PRD and priorities from the research (does the research itself only without Idea Lab) | design or code |
+| Designer | `designer` | `pf-designer` | Brain | design mode: tokens, screen specs, mockups, icon · design-QA mode | code |
+| Architect | `architect` | `pf-architect` | Brain | stack mode: STACK.md · skeleton mode: project, theme, rules, TASKS.md | feature code |
+| Reviewer | `reviewer` | `pf-reviewer` | Brain | checks each diff against task, PRD and DESIGN | edits files |
+| Reviewer (deep) | `reviewer-deep` | `pf-reviewer-deep` | Brain | same, for size L tasks | edits files |
+| Coder | `coder` | `pf-coder` | Worker | implements one task | commits, runs the product, scope creep |
+| Coder (light) | `coder-light` | `pf-coder-light` | Worker | implements one size S task | commits, runs the product, scope creep |
+| QA tester | `qa` | `pf-qa` | Worker | runs the product, pass/fail per step with evidence | edits product code |
+| Release | `release` | `pf-release` | Worker | icons, builds, listings, deploy files, RELEASE.md | uploads, deploys, signing keys |
+
+How to start each role — natively as a subagent, or through `tools/worker.py` on another company's
+tool — is in "Briefing subagents" below.
 
 Pick the coder and reviewer by task size:
 
@@ -67,7 +72,7 @@ create, install, gates (lint, type check, build), run for QA, release builds.
 
 | Half | User | Phases |
 |---|---|---|
-| 1. Discovery (~45–75 min) | present | Intake → Research (Idea Lab) → PRD → Design + Stack → **Checkpoint** |
+| 1. Discovery (~45–75 min) | present | Intake → Model plan → Research (Idea Lab) → PRD → Design + Stack → **Checkpoint** |
 | 2. Build | free to do other work or leave | Skeleton + repo → Build loop → Design QA → Release prep → Report |
 
 The checkpoint exists because a wrong product direction or a wrong stack wastes the whole build;
@@ -164,6 +169,20 @@ reports none pending), Xcode licence and CocoaPods for ios/macos with Flutter or
 `gh` account is signed in, git has no identity, a target is missing or a licence is pending, tell
 the user now while they are here — accepting a licence is theirs to do.
 
+### 1b. Model plan
+Draft the plan from what this computer can actually run (installed tools, signed-in accounts and
+their plans; detection is cached for a week):
+
+```bash
+python3 <skill folder>/tools/models.py plan --skill product-factory --tool <claude|codex|agy>
+```
+
+Show the user the table it prints — role, model, company, how it runs, why — and the orchestrator
+it recommends. If this session is not on that model, say so: they can switch now (or keep theirs).
+Ask them to confirm or change any role ("coder: gpt-6.2-sol"); re-run with `--set role=model` until
+they agree, then once more with `--out docs/product` (writes `MODELS.md` and `models.json`). Ask
+whether to remember it for next time (`--save-default`). If they have no opinion, the draft stands.
+
 ### 2. Research → Idea Lab
 Research comes from the Idea Lab skill, so it gets competitor and pricing research, user reviews,
 market and social trends, and a vote on the feature list by several models. Find it:
@@ -171,7 +190,8 @@ market and social trends, and a vote on the feature list by several models. Find
 with its `il-scout` and `il-analyst` agents.
 
 - **Idea Lab installed** — read its SKILL.md and run it in **embedded mode** with the output folder
-  `docs/product/research/` and the user's language. Pass what intake already learned (BRIEF.md
+  `docs/product/research/`, the user's language, and the model plan's `scout` and `analyst` models
+  (`docs/product/models.json`) so it does not draft its own. Pass what intake already learned (BRIEF.md
   from IDEA.md) so it asks the user nothing.
   - No research from the user → Idea Lab's new research.
   - Research from the user → Idea Lab's review mode on it. Then show the user, in a few lines, what
@@ -263,6 +283,22 @@ Each agent starts without this conversation. Every brief names:
 - absolute paths for templates and references in this skill's folder — agents cannot resolve "the
   skill folder" themselves: `references/surfaces.md` for every QA and release brief
 
+Start each role on the model `docs/product/models.json` gives it:
+
+- **runs: native** — a subagent of this session (the runtime file says how; in Claude Code pass the
+  plan's model to the Agent tool).
+- **runs: via claude / codex / agy** — write the brief to `docs/product/.briefs/<task>-<role>.md`
+  and run, in the background with a long timeout:
+  ```bash
+  python3 <skill folder>/tools/worker.py --model <model id> --role <skill folder>/roles/<role>.md \
+      --brief docs/product/.briefs/<task>-<role>.md --cwd <project> \
+      --key <task>-<role> --state docs/product/.workers.json
+  ```
+  It prints the model's final answer. The same `--key` continues the same conversation, so a fix
+  round sends only the fix list. Exit code 3 means the model's quota ran out: run the role natively
+  on this session's tool instead for the rest of the run, log it in DECISIONS.md, and say so in the
+  report. Workers on other tools run with full permissions in the project folder, like subagents.
+
 If an agent says it may not write a file (Claude Code stops subagents from writing report-like
 files), have it return the content and save it yourself. Pass findings on as facts, never "see
 above". Give reviewers and QA the task and the diff or the
@@ -272,6 +308,8 @@ running product, never the coder's own summary — they are there to check indep
 
 ```
 docs/product/
+  MODELS.md  models.json     the agreed model plan
+  .briefs/  .workers.json    worker briefs and conversation ids — not committed
   research/          Idea Lab output: REPORT.md, FEATURES.md, notes/, panel/
   IDEA.md  PRD.md  DESIGN.md  STACK.md  ARCHITECTURE.md  TASKS.md
   LOCAL.md           this computer's paths and devices — not committed

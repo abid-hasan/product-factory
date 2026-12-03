@@ -40,6 +40,11 @@ def tool_paths(tool: str) -> dict[str, Path]:
     if tool == "claude":
         base = Path(os.environ.get("CLAUDE_CONFIG_DIR", HOME / ".claude"))
         return {"base": base, "skill": base / "skills" / "product-factory", "agents": base / "agents"}
+    if tool == "agy":
+        base = Path(os.environ.get("GEMINI_HOME", HOME / ".gemini"))
+        # Antigravity reads user skills from ~/.gemini/skills; its subagents cannot pick a model,
+        # so the skill starts every role through tools/worker.py and needs no agent files.
+        return {"base": base, "skill": base / "skills" / "product-factory", "agents": None}
     base = Path(os.environ.get("CODEX_HOME", HOME / ".codex"))
     # Codex reads user skills from ~/.agents/skills (shared Agent Skills location).
     skills_root = Path(os.environ.get("AGENTS_HOME", HOME / ".agents")) / "skills"
@@ -52,6 +57,8 @@ def detect_tools() -> list[str]:
         found.append("claude")
     if (HOME / ".codex").exists() or shutil.which("codex"):
         found.append("codex")
+    if shutil.which("agy"):
+        found.append("agy")
     return found
 
 
@@ -140,7 +147,8 @@ def install_agents(tool: str, agents_dir: Path, backup_dir: Path) -> None:
 def uninstall(tool: str) -> None:
     p = tool_paths(tool)
     team = json.loads(read(ROLES / "team.json"))["agents"]
-    targets = [p["skill"]] + [p["agents"] / f"{n}.{'md' if tool == 'claude' else 'toml'}" for n in team]
+    targets = [p["skill"]] + ([p["agents"] / f"{n}.{'md' if tool == 'claude' else 'toml'}" for n in team]
+                              if p["agents"] else [])
     for t in targets:
         if (t.exists() or t.is_symlink()) and is_ours(t):
             shutil.rmtree(t) if t.is_dir() and not t.is_symlink() else t.unlink()
@@ -153,17 +161,18 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--claude", action="store_true", help="install for Claude Code")
     ap.add_argument("--codex", action="store_true", help="install for Codex")
+    ap.add_argument("--agy", action="store_true", help="install for Antigravity (agy)")
     ap.add_argument("--link", action="store_true", help="symlink the skill folder instead of copying")
     ap.add_argument("--uninstall", action="store_true", help="remove the skill and agents")
     args = ap.parse_args()
 
-    tools = [t for t in ("claude", "codex") if getattr(args, t)] or detect_tools()
+    tools = [t for t in ("claude", "codex", "agy") if getattr(args, t)] or detect_tools()
     if not tools:
-        sys.exit("Neither Claude Code nor Codex found. Pass --claude or --codex to install anyway.")
+        sys.exit("No Claude Code, Codex or Antigravity found. Pass --claude, --codex or --agy to install anyway.")
 
     for tool in tools:
         p = tool_paths(tool)
-        label = "Claude Code" if tool == "claude" else "Codex"
+        label = {"claude": "Claude Code", "codex": "Codex", "agy": "Antigravity"}[tool]
         if args.uninstall:
             print(f"Uninstalling from {label}")
             uninstall(tool)
@@ -171,7 +180,8 @@ def main() -> None:
         print(f"Installing for {label}")
         backup_dir = p["base"] / "product-factory-backups"
         install_skill(p["skill"], args.link, backup_dir)
-        install_agents(tool, p["agents"], backup_dir)
+        if p["agents"]:
+            install_agents(tool, p["agents"], backup_dir)
 
     if not args.uninstall:
         if not any((tool_paths(t)["skill"].parent / "idea-lab" / "SKILL.md").exists() for t in tools):
@@ -181,6 +191,8 @@ def main() -> None:
         print("\nDone. Start a new session and run:")
         if "claude" in tools:
             print("  Claude Code: /product-factory <your idea>")
+        if "agy" in tools:
+            print("  Antigravity: /product-factory <your idea>")
         if "codex" in tools:
             print("  Codex:       $product-factory <your idea>   (multi-agent must be on: /experimental)")
 
