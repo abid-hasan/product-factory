@@ -1,5 +1,14 @@
 # Changelog
 
+## 4.2.0 — 2026-12-10
+
+- **Self-contained research.** The Idea Lab research process is now built in
+  (`skills/product-factory/research/`: playbook, panel reference, templates, panel tool) with its
+  own agents `pf-scout` and `pf-analyst`, so Product Factory needs nothing else installed. A
+  separately installed Idea Lab is used only when it is newer than the built-in copy.
+- The product manager no longer does a fallback research pass; it writes the PRD from the research.
+- `tools/sync_research.py` copies Idea Lab's research into this repo.
+
 ## 4.1.0 — 2026-12-10
 
 - **Optional checkpoint.** Intake asks first whether to keep the checkpoint (or reads it from the

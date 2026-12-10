@@ -91,7 +91,7 @@ Claude Code এ চালালে একটা উদাহরণ:
 
 ## প্রথমবার: install
 
-একবারই করতে হবে। রিসার্চের জন্য পাশে [Idea Lab](https://github.com/abid-hasan/idea-lab) ও install করে নাও। তাহলে ট্রেন্ড রিসার্চ আর ৮-১০টা মডেল দিয়ে ফিচার যাচাই হবে।
+একবারই করতে হবে। রিসার্চের পুরো ব্যবস্থা (Idea Lab এর মতো ট্রেন্ড রিসার্চ আর ৮-১০টা মডেল দিয়ে ফিচার যাচাই) Product Factory এর ভেতরেই আছে, আলাদা কিছু install করতে হবে না।
 
 ```bash
 git clone https://github.com/abid-hasan/product-factory.git && cd product-factory && ./install.sh --link

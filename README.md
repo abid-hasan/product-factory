@@ -62,14 +62,15 @@ put it in your first message) and you approve the whole run up front — researc
 build and release prep then run in one go, and the summary you would have seen is saved in
 `docs/product/CHECKPOINT.md`.
 
-## Research with Idea Lab
+## Research, built in
 
-The research step is done by [Idea Lab](https://github.com/abid-hasan/idea-lab), a separate skill
-you install next to this one. It researches competitors and prices, user reviews and market and
-social trends, then has several models (Claude, GPT, Gemini — whatever is installed) vote on the
-feature list. Start with only an idea and it runs the full research; start with research you
-already have and it reviews it, fills the gaps, and you give feedback before the PRD is written.
-Without Idea Lab, the product manager does a simpler research pass.
+Research is part of Product Factory: it carries the [Idea Lab](https://github.com/abid-hasan/idea-lab)
+process inside (`skills/product-factory/research/`), so nothing else needs to be installed. Scouts
+research competitors and prices, user reviews and market and social trends; an analyst ranks the
+features; then several models from different companies vote on the list. Start with only an idea and
+the full research runs; start with research you already have and it is reviewed, gaps are filled,
+and you give feedback before the PRD is written. If you also install Idea Lab and it is newer than
+the built-in copy, the newer one is used.
 
 ## Platforms and stacks
 
@@ -141,7 +142,7 @@ independently. Only the orchestrator talks to you and to the agents.
 ├── AGENTS.md / CLAUDE.md       project rules, so either tool can keep working on it
 ├── docs/product/
 │   ├── REPORT.md               start here: what to do, what got built, what is blocked
-│   ├── research/               Idea Lab: REPORT.md, FEATURES.md, notes, panel votes
+│   ├── research/               REPORT.md, FEATURES.md, notes, panel votes
 │   ├── PRD.md  DESIGN.md  STACK.md  ARCHITECTURE.md  POLISH.md
 │   ├── design/mockups/         the key screens as HTML + PNG, approved at the checkpoint
 │   ├── TASKS.md  DECISIONS.md  STATE.md
@@ -161,7 +162,6 @@ independently. Only the orchestrator talks to you and to the agents.
 | Claude Code, Codex and/or Antigravity (`agy`), signed in | runs the skill; every tool you have adds models to the plan |
 | Codex only: multi-agent enabled (`/experimental`) | lets the orchestrator spawn agents |
 | `gh` CLI signed in | creates the private repo under your account |
-| [Idea Lab](https://github.com/abid-hasan/idea-lab), recommended | the research step, with trends and a multi-model vote |
 | The toolchain of the chosen stack (Flutter, Node, Python, …) | listed in `STACK.md`; anything missing is named at the checkpoint |
 | Android SDK with at least one emulator (AVD) | Android QA, when Android is a platform |
 | Google Chrome or Chromium | renders the design mockups; with Node, web QA |
@@ -190,7 +190,7 @@ why the run needs Bypass permissions (Claude Code) or Full Access (Codex).
 
 ## What a run looks like
 
-Discovery takes about 45–75 minutes with you, most of it Idea Lab's research. The build then
+Discovery takes about 45–75 minutes, most of it research. The build then
 takes roughly 20–30 minutes per task, so a focused single app (about 12 tasks) is a few hours and a
 large product a long day. The checkpoint shows the expected task count, so you can cut scope before anything is built. Every
 task is committed and pushed as it finishes, and an interrupted run continues with `resume`.
@@ -287,11 +287,13 @@ skills/product-factory/
 │   ├── surfaces.md              per platform: where it builds, how QA drives it
 │   └── release.md               release, store and deploy prep rules
 ├── roles/                       team.json + one instruction file per role
+├── research/                    built-in research (playbook, templates, panel) — synced from Idea Lab
 ├── tools/                       catalog.json, models.py (model plan), worker.py (cross-company roles)
 └── templates/                   IDEA, PRD, DESIGN, STACK, TASKS, STATE, DECISIONS, REPORT, RELEASE
 docs/USAGE.bn.md                 Bangla usage guide
 docs/MODELS.md                   why these models (dated)
-install.py, install.sh           installer for Claude Code and Codex
+install.py, install.sh           installer for Claude Code, Codex and Antigravity
+tools/sync_research.py           copies Idea Lab's research into skills/product-factory/research/
 ```
 
 See [CHANGELOG.md](CHANGELOG.md) for changes and [CONTRIBUTING.md](CONTRIBUTING.md) to help.

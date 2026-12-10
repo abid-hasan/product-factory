@@ -31,3 +31,9 @@ relevant part of `docs/product/STATE.md` and `DECISIONS.md` from the run. Remove
 `tools/catalog.json`, `tools/models.py` and `tools/worker.py` are the same in Product Factory and Idea
 Lab. Change both copies in the same way, and update `catalog.json` when model names or benchmark
 numbers change.
+
+## Built-in research
+
+`skills/product-factory/research/` and `roles/scout.md`, `roles/analyst.md` are copied from the
+Idea Lab repo. Change research behaviour there, then run `python3 tools/sync_research.py ../idea-lab`
+here and commit the result.

@@ -3,7 +3,7 @@ name: product-factory
 description: Turn a short product idea into a researched, designed, built and release-ready product with a team of role subagents (PM, designer, architect, coder, reviewer, QA, release). Works for any platform and stack — mobile, desktop, web, API or CLI; the agents propose platforms, stack and a cross-company model plan (Claude, GPT, Gemini), the user decides at one short checkpoint, then the build runs unattended. Claude Code, Codex and Antigravity. Use for /product-factory or $product-factory, "build me a new app from this idea", "turn this idea into a finished product", "R&D করে একটা অ্যাপ বানিয়ে রাখো", or a rough product idea the user wants built end to end. Not for adding features to an existing project.
 argument-hint: "<short idea> | build | resume"
 metadata:
-  version: 4.1.0
+  version: 4.2.0
 ---
 
 # Product Factory
@@ -28,7 +28,9 @@ subscriptions and a coder's blind spots are checked by a reviewer from another c
 | Role | Plan key | Agent | Type | Does | Never does |
 |---|---|---|---|---|---|
 | Orchestrator | — | this session | Brain | runs phases, briefs agents, runs gates, keeps STATE.md, commits and pushes, writes the report | writes product code |
-| Product manager | `pm` | `pf-pm` | Brain | PRD and priorities from the research (does the research itself only without Idea Lab) | design or code |
+| Product manager | `pm` | `pf-pm` | Brain | PRD and priorities from the research | design or code |
+| Research scout | `scout` | `pf-scout` | Worker | web research on one area: competitors, users or trends | product decisions |
+| Research analyst | `analyst` | `pf-analyst` | Brain | ranked feature list, panel votes, research report | code |
 | Designer | `designer` | `pf-designer` | Brain | design mode: tokens, screen specs, mockups, icon · design-QA mode | code |
 | Architect | `architect` | `pf-architect` | Brain | stack mode: STACK.md · skeleton mode: project, theme, rules, TASKS.md | feature code |
 | Reviewer | `reviewer` | `pf-reviewer` | Brain | checks each diff against task, PRD and DESIGN | edits files |
@@ -72,7 +74,7 @@ create, install, gates (lint, type check, build), run for QA, release builds.
 
 | Half | User | Phases |
 |---|---|---|
-| 1. Discovery (~45–75 min) | present for intake; for the checkpoint only if they keep it | Intake → Model plan → Research (Idea Lab) → PRD → Design + Stack → **Checkpoint** |
+| 1. Discovery (~45–75 min) | present for intake; for the checkpoint only if they keep it | Intake → Model plan → Research → PRD → Design + Stack → **Checkpoint** |
 | 2. Build | free to do other work or leave | Skeleton + repo → Build loop → Design QA → Release prep → Report |
 
 The checkpoint exists because a wrong product direction or a wrong stack wastes the whole build;
@@ -204,25 +206,26 @@ whether to remember it for next time (`--save-default`). If they have no opinion
 With no checkpoint, ask for the up-front approval (step 1) only after the plan is agreed: it is the
 last thing the user is asked in this run.
 
-### 2. Research → Idea Lab
-Research comes from the Idea Lab skill, so it gets competitor and pricing research, user reviews,
-market and social trends, and a vote on the feature list by several models. Find it:
-`~/.claude/skills/idea-lab/SKILL.md` (Claude Code) or `~/.agents/skills/idea-lab/SKILL.md` (Codex),
-with its `il-scout` and `il-analyst` agents.
+### 2. Research (built in, from Idea Lab)
+Research is built into this skill: `research/PLAYBOOK.md` in this skill's folder is the Idea Lab
+research process — competitor and pricing research, user reviews, market and social trends, a
+ranked feature list, and a vote on it by several models from different companies — with its own
+agents (`pf-scout`, `pf-analyst`), templates and panel tool. Nothing else needs to be installed.
 
-- **Idea Lab installed** — read its SKILL.md and run it in **embedded mode** with the output folder
-  `docs/product/research/`, the user's language, and the model plan's `scout` and `analyst` models
-  (`docs/product/models.json`) so it does not draft its own. Pass what intake already learned (BRIEF.md
-  from IDEA.md) so it asks the user nothing.
-  - No research from the user → Idea Lab's new research.
-  - Research from the user → Idea Lab's review mode on it. Then show the user, in a few lines, what
-    their research covers, the gaps that were filled, the top features and the panel's main
-    disagreement, and ask for their feedback (with no checkpoint, do not wait: log the summary in
-    DECISIONS.md and go on). Apply it (re-brief the analyst if needed) before the
-    PRD.
-- **Idea Lab not installed** — brief `pf-pm` with IDEA.md (and the user's research, if any) to write
-  `docs/product/research/REPORT.md` with competitors, user complaints and a feature list, and tell
-  the user once that installing Idea Lab adds trend research and the model panel.
+If the separate Idea Lab skill is also installed (`~/.claude/skills/idea-lab/SKILL.md`,
+`~/.agents/skills/idea-lab/SKILL.md` or `~/.gemini/skills/idea-lab/SKILL.md`) and its
+`metadata.version` is newer than `research/VERSION`, use that one instead (its agents are
+`il-scout` and `il-analyst`); otherwise use the built-in playbook.
+
+Read the playbook and run it in **embedded mode** with the output folder `docs/product/research/`,
+the user's language, and the model plan's `scout` and `analyst` models
+(`docs/product/models.json`). Write its BRIEF.md from IDEA.md so it asks the user nothing.
+
+- No research from the user → new research.
+- Research from the user → review mode on it. Then show the user, in a few lines, what their
+  research covers, the gaps that were filled, the top features and the panel's main disagreement,
+  and ask for their feedback (with no checkpoint, do not wait: log the summary in DECISIONS.md and
+  go on). Apply it (re-brief the analyst if needed) before the PRD.
 
 ### 3. PRD → `pf-pm`
 Brief `pf-pm` with IDEA.md, `research/REPORT.md` and `research/FEATURES.md` (ranked, with the
@@ -339,7 +342,7 @@ running product, never the coder's own summary — they are there to check indep
 docs/product/
   MODELS.md  models.json     the agreed model plan
   .briefs/  .workers.json    worker briefs and conversation ids — not committed
-  research/          Idea Lab output: REPORT.md, FEATURES.md, notes/, panel/
+  research/          research output: REPORT.md, FEATURES.md, notes/, panel/
   IDEA.md  PRD.md  DESIGN.md  STACK.md  ARCHITECTURE.md  TASKS.md
   LOCAL.md           this computer's paths and devices — not committed
   DECISIONS.md  STATE.md  POLISH.md  REPORT.md  assets/icon.svg
