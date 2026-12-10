@@ -1,7 +1,8 @@
 # State
 
 - Phase: intake | research | prd | design-and-stack | checkpoint | skeleton | build | design-qa | release | report | finished
-- Approved for build: no | yes (<date time>)
+- Checkpoint: yes | no
+- Approved for build: no | yes (<date time>, at the checkpoint | up front)
 - Stack: <one line per component, as approved>
 - Time budget: none | <deadline> (stop new features at: <80 % mark>)
 - Repo: <url or "local only">

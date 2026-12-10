@@ -23,6 +23,7 @@
 - Android upload keystore: <given (path in LOCAL.md) | none | n/a>
 
 ## Run
+- Checkpoint: yes | no (approved up front)
 - Time budget: <"none" | "N hours" | "by HH:MM">, counted from approval
 - Tool: Claude Code | Codex
 

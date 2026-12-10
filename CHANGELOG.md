@@ -1,5 +1,15 @@
 # Changelog
 
+## 4.1.0 — 2026-12-10
+
+- **Optional checkpoint.** Intake asks first whether to keep the checkpoint (or reads it from the
+  idea message: "no checkpoint", "সরাসরি বিল্ড করো"). Without it, the user approves the whole run
+  up front (`go`) and sets unattended permissions at intake; research, mockups, stack, build and
+  release prep run in one go, and the checkpoint summary is written to
+  `docs/product/CHECKPOINT.md`. Decisions the user would have made are taken the safer way and
+  logged; a stack part whose tools are missing is swapped for an installed one, or the run stops
+  with a report.
+
 ## 4.0.0 — 2026-12-03
 
 Cross-company models and a third tool.

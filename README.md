@@ -57,6 +57,11 @@ You approve before anything is built: a wrong direction or a wrong stack would w
 build, and ten minutes on the plan, design and stack is the cheapest place to catch it. After that
 you are not needed.
 
+The checkpoint is optional. At the start you are asked whether to keep it; say "no checkpoint" (or
+put it in your first message) and you approve the whole run up front — research, mockups, stack,
+build and release prep then run in one go, and the summary you would have seen is saved in
+`docs/product/CHECKPOINT.md`.
+
 ## Research with Idea Lab
 
 The research step is done by [Idea Lab](https://github.com/abid-hasan/idea-lab), a separate skill
@@ -226,6 +231,7 @@ did not create are moved to `product-factory-backups/` next to the agents folder
 | Start | `/product-factory A to-do app, as good as the best to-do apps.` | `$product-factory A to-do app, …` | `/product-factory A to-do app, …` |
 | Start, with a stack in mind | `/product-factory A team expense tracker. React front end, Django back end.` | `$product-factory …` | `/product-factory …` |
 | Approve at the checkpoint | `build` | `build` | `build` |
+| Skip the checkpoint | say "no checkpoint" at the start, then `go` | same | same |
 | Continue after a stop | `/product-factory resume` | `$product-factory resume` | `/product-factory resume` |
 | Session model | Fable, effort High | gpt-6.2-astra, effort high | `agy --model gemini-4-neon-xhigh` |
 

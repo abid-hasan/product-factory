@@ -8,7 +8,8 @@ Every command (install, gates, run, build) comes from the component's section in
 
 - On macOS keep the computer awake for the whole of Half 2: start `caffeinate -dims -w <pid of
   this session's process>` in the background, so it ends by itself if the session dies; restart it
-  on resume. On Linux and Windows this is the user's job, said at the checkpoint.
+  on resume. On Linux and Windows this is the user's job, said at the checkpoint (or at intake when
+  there is no checkpoint).
 - Note the start time in STATE.md; the time budget counts from approval.
 
 ## 6. Skeleton and repo

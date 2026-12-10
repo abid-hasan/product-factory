@@ -25,7 +25,7 @@ in Codex, or `[features]` in `~/.codex/config.toml`) and stop. If a `pf-*` agent
 listed, the agents are not installed: tell the user to run the installer from the product-factory
 repo, and stop.
 
-## Before the user leaves the run alone (say this at the checkpoint)
+## Before the user leaves the run alone (say this at the checkpoint, or at the end of intake when there is no checkpoint)
 - Switch this session to **Full Access** (no approval prompts, no sandbox) with `/permissions`
   (older Codex: `/approvals`), because the build needs the network (`gh`, package installs), the
   emulator or simulator, and local servers. If the session cannot switch, restart it in the project

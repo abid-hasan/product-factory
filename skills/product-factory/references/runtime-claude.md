@@ -20,7 +20,7 @@ Bash tool in the background (see SKILL.md).
 If an agent name is not found, the user has not installed the agents: tell them to run the
 installer from the product-factory repo, and stop.
 
-## Before the user leaves the run alone (say this at the checkpoint)
+## Before the user leaves the run alone (say this at the checkpoint, or at the end of intake when there is no checkpoint)
 - Permission mode **Bypass permissions** for this session, otherwise the run stops at the first
   permission prompt.
 - The run keeps a Mac awake by itself during the build; on Linux and Windows, set sleep to

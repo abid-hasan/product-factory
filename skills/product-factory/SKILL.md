@@ -3,7 +3,7 @@ name: product-factory
 description: Turn a short product idea into a researched, designed, built and release-ready product with a team of role subagents (PM, designer, architect, coder, reviewer, QA, release). Works for any platform and stack — mobile, desktop, web, API or CLI; the agents propose platforms, stack and a cross-company model plan (Claude, GPT, Gemini), the user decides at one short checkpoint, then the build runs unattended. Claude Code, Codex and Antigravity. Use for /product-factory or $product-factory, "build me a new app from this idea", "turn this idea into a finished product", "R&D করে একটা অ্যাপ বানিয়ে রাখো", or a rough product idea the user wants built end to end. Not for adding features to an existing project.
 argument-hint: "<short idea> | build | resume"
 metadata:
-  version: 4.0.0
+  version: 4.1.0
 ---
 
 # Product Factory
@@ -68,11 +68,11 @@ at the checkpoint. If the user already named a stack ("frontend React, backend D
 requirement, not a suggestion. STACK.md is the single source for every command the team runs:
 create, install, gates (lint, type check, build), run for QA, release builds.
 
-## Two halves, one checkpoint
+## Two halves, one checkpoint (optional)
 
 | Half | User | Phases |
 |---|---|---|
-| 1. Discovery (~45–75 min) | present | Intake → Model plan → Research (Idea Lab) → PRD → Design + Stack → **Checkpoint** |
+| 1. Discovery (~45–75 min) | present for intake; for the checkpoint only if they keep it | Intake → Model plan → Research (Idea Lab) → PRD → Design + Stack → **Checkpoint** |
 | 2. Build | free to do other work or leave | Skeleton + repo → Build loop → Design QA → Release prep → Report |
 
 The checkpoint exists because a wrong product direction or a wrong stack wastes the whole build;
@@ -80,9 +80,16 @@ ten minutes of review on the PRD, the design and the stack is the cheapest place
 approval the run must not need the user again — whether they are at their desk on other work, in a
 meeting, or gone home.
 
+The user may skip the checkpoint and approve the whole run up front. Then everything after intake —
+research, PRD, design and mockups, stack, build, release prep — runs in one go, and the checkpoint
+summary is written to `docs/product/CHECKPOINT.md` for them to read later instead of waiting for
+them. Intake asks which they want (see step 1).
+
 ## Arguments
 
-- `<idea>` → start Half 1 in the current folder.
+- `<idea>` → start Half 1 in the current folder. If the message already says how to handle the
+  checkpoint — for example "no checkpoint", "build without asking", "সরাসরি বিল্ড করো",
+  "চেকপয়েন্ট লাগবে না", or "with checkpoint" — that answers the checkpoint question.
 - `build` → Half 2, only if STATE.md says phase `checkpoint` and the user approves in this
   conversation, or `Approved for build: yes`. Otherwise show the checkpoint message again.
 - `resume` → read `docs/product/STATE.md` and continue as described under "Resume" in
@@ -133,6 +140,11 @@ Then ask what only the user can answer — only questions whose answer changes t
 tool has a question UI, ask one question at a time with options, your recommendation first and
 marked; otherwise send one short numbered list.
 
+- checkpoint, first — unless the idea message already answered it: "Keep a checkpoint? With it,
+  research, PRD, mockups and stack are shown to you for approval (~45–75 min in) before anything is
+  built. Without it, you approve the whole run now and it goes from research to release prep in one
+  go." Recommend keeping it for a first product or an unclear idea.
+
 - platforms: your suggestion with a one-line reason each; the user confirms or changes
 - product name (suggest a repo name from it), and a package / bundle id if a store platform is in
   (suggest `com.<owner>.<app>` with both parts lowercased and reduced to letters and digits, since
@@ -169,6 +181,13 @@ reports none pending), Xcode licence and CocoaPods for ios/macos with Flutter or
 `gh` account is signed in, git has no identity, a target is missing or a licence is pending, tell
 the user now while they are here — accepting a licence is theirs to do.
 
+**No checkpoint:** before the user leaves, get the approval the checkpoint would have given —
+in their language, with this meaning: "Reply `go` to approve the whole run: research, design,
+stack and build without stopping. That lets me create a private repo under <owner>, commit and push
+for this project until the run ends." — and have them set what the runtime file asks for an
+unattended run (Bypass permissions / Full Access) now. Record in STATE.md `Checkpoint: no` and
+`Approved for build: yes (up front, <time>)`; the time budget counts from here.
+
 ### 1b. Model plan
 Draft the plan from what this computer can actually run (installed tools, signed-in accounts and
 their plans; detection is cached for a week):
@@ -182,6 +201,8 @@ it recommends. If this session is not on that model, say so: they can switch now
 Ask them to confirm or change any role ("coder: gpt-6.2-sol"); re-run with `--set role=model` until
 they agree, then once more with `--out docs/product` (writes `MODELS.md` and `models.json`). Ask
 whether to remember it for next time (`--save-default`). If they have no opinion, the draft stands.
+With no checkpoint, ask for the up-front approval (step 1) only after the plan is agreed: it is the
+last thing the user is asked in this run.
 
 ### 2. Research → Idea Lab
 Research comes from the Idea Lab skill, so it gets competitor and pricing research, user reviews,
@@ -196,7 +217,8 @@ with its `il-scout` and `il-analyst` agents.
   - No research from the user → Idea Lab's new research.
   - Research from the user → Idea Lab's review mode on it. Then show the user, in a few lines, what
     their research covers, the gaps that were filled, the top features and the panel's main
-    disagreement, and ask for their feedback. Apply it (re-brief the analyst if needed) before the
+    disagreement, and ask for their feedback (with no checkpoint, do not wait: log the summary in
+    DECISIONS.md and go on). Apply it (re-brief the analyst if needed) before the
     PRD.
 - **Idea Lab not installed** — brief `pf-pm` with IDEA.md (and the user's research, if any) to write
   `docs/product/research/REPORT.md` with competitors, user complaints and a feature list, and tell
@@ -225,6 +247,13 @@ Then check the tools: run the version command for each tool STACK.md lists (`nod
 STACK.md.
 
 ### 5. Checkpoint
+With `Checkpoint: no`, do every check below yourself, then write the message you would have sent
+into `docs/product/CHECKPOINT.md` (in the user's language, with the mockup paths) instead of
+sending it, and go straight to Half 2 without stopping. Where the user would have decided, take
+the safer, simpler option and log it in DECISIONS.md: a stack component that needs a tool this
+computer lacks is swapped for one whose tools are installed; if no such swap exists, stop and
+write REPORT.md explaining what is missing. With `Checkpoint: yes`:
+
 Check that PRD, DESIGN and STACK agree: every P0 screen designed, nothing designed that is not in
 the PRD, every platform covered by a component. Look at the mockup PNGs yourself; if one is broken
 or clearly off (cut-off text, wrong colours, empty page), send the designer back once before

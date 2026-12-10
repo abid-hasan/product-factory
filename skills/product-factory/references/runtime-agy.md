@@ -13,7 +13,7 @@ Antigravity does not let a subagent choose its model, so every role runs through
 through `claude` or `codex`. Run independent roles in parallel (designer + architect, reviewer + QA)
 as separate background shell commands, and wait for both.
 
-## Before the user leaves the run alone (say this at the checkpoint)
+## Before the user leaves the run alone (say this at the checkpoint, or at the end of intake when there is no checkpoint)
 - Restart the session with `agy --model gemini-4-neon-xhigh --dangerously-skip-permissions` in the
   project folder and run `/product-factory resume`, so no command waits for approval. Never do this
   in a folder with secrets.
