@@ -7,8 +7,8 @@ nine role agents that can run on Claude, GPT and Gemini models at the same time.
 You describe a product in a line or two. The agents suggest where it should run (phone, desktop,
 web, a backend or the command line) and which stack to build it in — a single Flutter app, or a React front end with a
 Django back end, or whatever fits. A product manager researches the market, a designer defines the
-design language and draws mockups of the key screens, an architect proposes the stack, and you
-approve all three in about ten minutes — looking at the mockups, not just reading about them.
+design language and builds a clickable prototype of the key screens, an architect proposes the stack, and you
+approve all three in about ten minutes — using the prototype, not just reading about it.
 Then the team builds, reviews, tests and packages it on its own — whether you go back to other work,
 into a meeting, or home. When it finishes you get a working product, store and deploy files, and a
 report that says exactly what is left for you to do.
@@ -144,7 +144,7 @@ independently. Only the orchestrator talks to you and to the agents.
 │   ├── REPORT.md               start here: what to do, what got built, what is blocked
 │   ├── research/               REPORT.md, FEATURES.md, notes, panel votes
 │   ├── PRD.md  DESIGN.md  STACK.md  ARCHITECTURE.md  POLISH.md
-│   ├── design/mockups/         the key screens as HTML + PNG, approved at the checkpoint
+│   ├── design/mockups/         index.html, a clickable prototype, + a PNG per screen
 │   ├── TASKS.md  DECISIONS.md  STATE.md
 │   └── qa/<task>/              screenshots and API request logs from every test
 └── release/

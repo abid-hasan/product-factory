@@ -3,7 +3,7 @@ name: product-factory
 description: Turn a short product idea into a researched, designed, built and release-ready product with a team of role subagents (PM, designer, architect, coder, reviewer, QA, release). Works for any platform and stack — mobile, desktop, web, API or CLI; the agents propose platforms, stack and a cross-company model plan (Claude, GPT, Gemini), the user decides at one short checkpoint, then the build runs unattended. Claude Code, Codex and Antigravity. Use for /product-factory or $product-factory, "build me a new app from this idea", "turn this idea into a finished product", "R&D করে একটা অ্যাপ বানিয়ে রাখো", or a rough product idea the user wants built end to end. Not for adding features to an existing project.
 argument-hint: "<short idea> | build | resume"
 metadata:
-  version: 4.2.0
+  version: 4.3.0
 ---
 
 # Product Factory
@@ -236,8 +236,9 @@ budget. "As good as the best apps" means as good at the core job, not as many fe
 
 ### 4. Design and stack → `pf-designer` and `pf-architect`, in parallel when the runtime allows
 - `pf-designer` (design mode): IDEA.md and PRD.md → `docs/product/DESIGN.md` from
-  `templates/DESIGN.md`, the icon at `docs/product/assets/icon.svg`, and mockups of the 4–6 key
-  screens in `docs/product/design/mockups/` (HTML rendered to PNG). Tokens stay stack-neutral;
+  `templates/DESIGN.md`, the icon at `docs/product/assets/icon.svg`, and an **interactive
+  HTML prototype** of the 4–6 key screens, `docs/product/design/mockups/index.html`, with a PNG of
+  each screen beside it. Give it the absolute path of `references/surfaces.md`. Tokens stay stack-neutral;
   the architect maps them later. Skip the designer when the product has no UI (only `api` and/or
   `cli`) and log it; then skip every design check below as well.
 - `pf-architect` (stack mode): IDEA.md, PRD.md and the absolute paths of `templates/STACK.md` and
@@ -258,13 +259,15 @@ computer lacks is swapped for one whose tools are installed; if no such swap exi
 write REPORT.md explaining what is missing. With `Checkpoint: yes`:
 
 Check that PRD, DESIGN and STACK agree: every P0 screen designed, nothing designed that is not in
-the PRD, every platform covered by a component. Look at the mockup PNGs yourself; if one is broken
+the PRD, every platform covered by a component. Look at the mockup PNGs and
+click through the prototype's core flow yourself; if one is broken
 or clearly off (cut-off text, wrong colours, empty page), send the designer back once before
 showing them. Then send the user a short message in their
 language:
 
 - 5–8 bullets: what the product will be, the P0 list, the design direction in one line
-- the mockups: show the PNGs themselves — attach or display them if your tool can send files or
+- the prototype: open `docs/product/design/mockups/index.html` for the user in their browser (or give
+  its path) and say in two or three lines what to try in it. Also show the PNGs themselves — attach or display them if your tool can send files or
   images to the user, otherwise give their paths and the folder to open. The user should see the
   design, not only read about it
 - the stack: one line per component (what, why, the alternative), and any tool that is missing on
@@ -346,7 +349,7 @@ docs/product/
   IDEA.md  PRD.md  DESIGN.md  STACK.md  ARCHITECTURE.md  TASKS.md
   LOCAL.md           this computer's paths and devices — not committed
   DECISIONS.md  STATE.md  POLISH.md  REPORT.md  assets/icon.svg
-  design/mockups/    one HTML + PNG per key screen, approved at the checkpoint
+  design/mockups/    index.html (interactive prototype) + a PNG per screen, approved at the checkpoint
   qa/<task-id>/…     screenshots, API and CLI logs — kept on this computer, not committed
 release/
   RELEASE.md  store/<store>/  deploy/<component>/  privacy-policy.md

@@ -6,7 +6,8 @@
 - What we learned from which apps, and where we are our own:
 
 ## Mockups
-`docs/product/design/mockups/` — one HTML + PNG per key screen, plus the main screen in dark mode:
+`docs/product/design/mockups/index.html` — interactive prototype; a PNG per screen beside it, plus the
+main screen in dark mode. Try first: <the core flow, in one line>
 | File | Screen | Platform / size |
 |---|---|---|
 

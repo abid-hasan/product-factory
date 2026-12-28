@@ -1,5 +1,13 @@
 # Changelog
 
+## 4.3.0 — 2026-12-28
+
+- **Mockups are always interactive.** The designer builds one self-contained HTML prototype
+  (`docs/product/design/mockups/index.html`) instead of still pages: working navigation, the core
+  flow with real input, states and motion, light/dark and language switches. PNGs of each screen are
+  still taken from it for the checkpoint, coders and design QA. The checkpoint opens the prototype
+  for the user; coders use it as the reference for behaviour.
+
 ## 4.2.0 — 2026-12-10
 
 - **Self-contained research.** The Idea Lab research process is now built in

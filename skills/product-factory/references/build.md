@@ -62,7 +62,8 @@ three-blocked-in-a-row stop.
 1. Set it `in-progress` in TASKS.md and STATE.md (`Stage: coder`, `Round: 1`).
 2. **Coder** (`pf-coder-light` for S, `pf-coder` for M/L). Brief: the task block verbatim, its
    component and that component's STACK.md section, the DESIGN.md sections it touches and the
-   mockup PNGs of the screens it builds (`docs/product/design/mockups/`),
+   mockup PNGs of the screens it builds and the prototype for how they behave
+   (`docs/product/design/mockups/`, `index.html`),
    ARCHITECTURE.md rules, files likely involved. The coder runs lint and type check only; it never
    builds for a device or runs the product — that is QA's job.
 3. **Gates** (you, `Stage: gates`): the task's component gates from STACK.md — zero lint/type
